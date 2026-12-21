@@ -1,0 +1,1493 @@
+[
+  {
+    "slug": "grand-theft-auto-vi",
+    "title": "Grand Theft Auto VI",
+    "alternativeTitles": [],
+    "shortDescription": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall.",
+    "description": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Florida, the story follows Jason Duval and Lucia Caminos as they lead a life of crime to secure a better future for themselves and their son, Tomás. After a botched score, they uncover a state-wide criminal conspiracy and are forced to flee police persecution as fugitives.",
+    "releaseDate": "2026-11-19",
+    "releaseYear": 2026,
+    "releaseDateDisplay": "Nov 19, 2026",
+    "releaseStatus": "released",
+    "developers": [
+      "Rockstar Games"
+    ],
+    "publishers": [
+      "Rockstar Games"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Open World",
+      "Crime",
+      "Drama"
+    ],
+    "platforms": [
+      "PlayStation 5",
+      "Xbox Series X|S"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Multiplayer"
+    ],
+    "isMultiplayer": true,
+    "perspective": "third_person",
+    "ageRating": "ESRB M",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.rockstargames.com/VI",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": null,
+    "criticSource": null,
+    "criticUrl": null,
+    "recommendations": 280000,
+    "estimatedHoursMain": 45,
+    "estimatedHoursCompletionist": 130,
+    "franchiseSlug": "grand-theft-auto",
+    "isFeatured": true,
+    "isTrending": true,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.rockstargames.com/VI",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:17.931Z"
+  },
+  {
+    "slug": "uncharted-4-a-thiefs-end",
+    "title": "Uncharted 4: A Thief's End",
+    "alternativeTitles": [],
+    "shortDescription": "Uncharted 4: A Thief's End is a 2016 action-adventure game developed by Naughty Dog and published by Sony Computer Entertainment. It is the fourth main entry in the Uncharted series.",
+    "description": "Uncharted 4: A Thief's End is a 2016 action-adventure game developed by Naughty Dog and published by Sony Computer Entertainment. It is the fourth main entry in the Uncharted series. Set several years after the events of Uncharted 3: Drake's Deception, players control Nathan Drake, a former treasure hunter coaxed out of retirement by his presumed-dead brother Samuel. With Nathan's longtime partner, Victor Sullivan, they search for clues to the location of Henry Avery's long-lost treasure. A Thief's End is played from a third-person perspective and incorporates platformer elements. Players solve puzzles and use firearms, melee combat, and stealth to combat enemies. In the online multiplayer mode, up to ten players engage in co-operative and competitive modes.",
+    "releaseDate": "2016-05-10",
+    "releaseYear": 2016,
+    "releaseDateDisplay": "May 10, 2016",
+    "releaseStatus": "released",
+    "developers": [
+      "Naughty Dog"
+    ],
+    "publishers": [
+      "Sony Interactive Entertainment"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Treasure Hunt",
+      "Cinematics",
+      "Drama"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PlayStation 5",
+      "PC"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Multiplayer"
+    ],
+    "isMultiplayer": true,
+    "perspective": "third_person",
+    "ageRating": "ESRB T",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.naughtydog.com/games/uncharted-4",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 93,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 145000,
+    "estimatedHoursMain": 15,
+    "estimatedHoursCompletionist": 30,
+    "franchiseSlug": "uncharted",
+    "isFeatured": true,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/1/1a/Uncharted_4_box_artwork.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659420/library_hero.jpg",
+      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659420/header.jpg",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.naughtydog.com/games/uncharted-4",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:17.863Z"
+  },
+  {
+    "slug": "bloodborne",
+    "title": "Bloodborne",
+    "alternativeTitles": [],
+    "shortDescription": "Bloodborne is a 2015 action role-playing horror game developed by FromSoftware and published by Sony Computer Entertainment for the PlayStation 4. The game follows a Hunter through the decrepit Gothic, Victorian-era inspired city of Yharnam, whose inhabitants are afflicted with a blood-borne disease.",
+    "description": "Bloodborne is a 2015 action role-playing horror game developed by FromSoftware and published by Sony Computer Entertainment for the PlayStation 4. The game follows a Hunter through the decrepit Gothic, Victorian-era inspired city of Yharnam, whose inhabitants are afflicted with a blood-borne disease. Attempting to find the source of the plague, the player's character unravels the city's mysteries while fighting beasts and eldritch beings.",
+    "releaseDate": "2015-03-24",
+    "releaseYear": 2015,
+    "releaseDateDisplay": "Mar 24, 2015",
+    "releaseStatus": "released",
+    "developers": [
+      "FromSoftware"
+    ],
+    "publishers": [
+      "Sony Computer Entertainment"
+    ],
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "themes": [
+      "Gothic",
+      "Cosmic Horror",
+      "Dark Fantasy"
+    ],
+    "platforms": [
+      "PlayStation 4"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Co-op",
+      "Online PvP"
+    ],
+    "isMultiplayer": true,
+    "perspective": "third_person",
+    "ageRating": "ESRB M",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.playstation.com/en-us/games/bloodborne/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 92,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 190000,
+    "estimatedHoursMain": 34,
+    "estimatedHoursCompletionist": 76,
+    "franchiseSlug": null,
+    "isFeatured": false,
+    "isTrending": true,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/6/68/Bloodborne_Cover_Wallpaper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/6/68/Bloodborne_Cover_Wallpaper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/6/68/Bloodborne_Cover_Wallpaper.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.playstation.com/en-us/games/bloodborne/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:17.825Z"
+  },
+  {
+    "slug": "demons-souls-remake",
+    "title": "Demon's Souls",
+    "alternativeTitles": [],
+    "shortDescription": "Demon's Souls is a 2020 action role-playing game developed by Japan Studio and Bluepoint Games and published by Sony Interactive Entertainment for the PlayStation 5. The game was released as a launch title for the PlayStation 5 on November 12th, 2020.",
+    "description": "Demon's Souls is a 2020 action role-playing game developed by Japan Studio and Bluepoint Games and published by Sony Interactive Entertainment for the PlayStation 5. The game was released as a launch title for the PlayStation 5 on November 12th, 2020. It is a remake of Demon's Souls, originally developed by FromSoftware for the PlayStation 3 in 2009. Japan Studio's Internal Development Department led development on the remake, which makes Demon’s Souls its last game before its integration into Team Asobi; it was also Bluepoint's final game before its shutdown in 2026. Demon's Souls received critical acclaim, with critics praising its gameplay, visuals, technical aspects, and improvements over the original game. It has sold 1.857 million copies as of 2022.",
+    "releaseDate": "2020-11-12",
+    "releaseYear": 2020,
+    "releaseDateDisplay": "Nov 12, 2020",
+    "releaseStatus": "released",
+    "developers": [
+      "Bluepoint Games",
+      "Japan Studio"
+    ],
+    "publishers": [
+      "Sony Interactive Entertainment"
+    ],
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "themes": [
+      "Dark Fantasy",
+      "Remake"
+    ],
+    "platforms": [
+      "PlayStation 5"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Co-op",
+      "Online PvP"
+    ],
+    "isMultiplayer": true,
+    "perspective": "third_person",
+    "ageRating": "ESRB M",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.playstation.com/en-us/games/demons-souls/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 92,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 68000,
+    "estimatedHoursMain": 24,
+    "estimatedHoursCompletionist": 60,
+    "franchiseSlug": null,
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/1/11/Demons_Souls_remake_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/1/11/Demons_Souls_remake_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/1/11/Demons_Souls_remake_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.playstation.com/en-us/games/demons-souls/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.043Z"
+  },
+  {
+    "slug": "the-legend-of-zelda-breath-of-the-wild",
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "alternativeTitles": [],
+    "shortDescription": "The Legend of Zelda: Breath of the Wild is a 2017 action-adventure game developed by Nintendo EPD for the Wii U and Nintendo Switch. Set near the end of the Zelda timeline, it follows Link as he sets out to save Princess Zelda and prevent Calamity Ganon from destroying the world.",
+    "description": "The Legend of Zelda: Breath of the Wild is a 2017 action-adventure game developed by Nintendo EPD for the Wii U and Nintendo Switch. Set near the end of the Zelda timeline, it follows Link as he sets out to save Princess Zelda and prevent Calamity Ganon from destroying the world. The player explores the open world of Hyrule, collects items, and completes objectives such as puzzles and side quests. Breath of the Wild's world encourages exploration and experimentation; the story can be completed in a nonlinear fashion.",
+    "releaseDate": "2017-03-03",
+    "releaseYear": 2017,
+    "releaseDateDisplay": "Mar 3, 2017",
+    "releaseStatus": "released",
+    "developers": [
+      "Nintendo EPD"
+    ],
+    "publishers": [
+      "Nintendo"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Open World",
+      "High Fantasy",
+      "Exploration"
+    ],
+    "platforms": [
+      "Nintendo Switch",
+      "Wii U"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "third_person",
+    "ageRating": "ESRB E10+",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-breath-of-the-wild-switch/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 97,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 240000,
+    "estimatedHoursMain": 50,
+    "estimatedHoursCompletionist": 189,
+    "franchiseSlug": "the-legend-of-zelda",
+    "isFeatured": true,
+    "isTrending": true,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-breath-of-the-wild-switch/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:17.824Z"
+  },
+  {
+    "slug": "the-legend-of-zelda-tears-of-the-kingdom",
+    "title": "The Legend of Zelda: Tears of the Kingdom",
+    "alternativeTitles": [],
+    "shortDescription": "The Legend of Zelda: Tears of the Kingdom is a 2023 action-adventure game developed by Nintendo EPD for the Nintendo Switch. The player controls Link as he searches for Princess Zelda and fights to prevent Ganondorf from destroying Hyrule.",
+    "description": "The Legend of Zelda: Tears of the Kingdom is a 2023 action-adventure game developed by Nintendo EPD for the Nintendo Switch. The player controls Link as he searches for Princess Zelda and fights to prevent Ganondorf from destroying Hyrule. Tears of the Kingdom retains the open-world gameplay and setting of its predecessor, Breath of the Wild (2017), but features new environments, including islands floating in the sky and a vast underground area called the Depths. It introduces construction elements, allowing the player to create devices that aid in combat or exploration.",
+    "releaseDate": "2023-05-12",
+    "releaseYear": 2023,
+    "releaseDateDisplay": "May 12, 2023",
+    "releaseStatus": "released",
+    "developers": [
+      "Nintendo EPD"
+    ],
+    "publishers": [
+      "Nintendo"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Open World",
+      "Sandbox",
+      "High Fantasy"
+    ],
+    "platforms": [
+      "Nintendo Switch"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "third_person",
+    "ageRating": "ESRB E10+",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.zelda.com/tears-of-the-kingdom/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 96,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 210000,
+    "estimatedHoursMain": 59,
+    "estimatedHoursCompletionist": 235,
+    "franchiseSlug": "the-legend-of-zelda",
+    "isFeatured": false,
+    "isTrending": true,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/f/fb/The_Legend_of_Zelda_Tears_of_the_Kingdom_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/f/fb/The_Legend_of_Zelda_Tears_of_the_Kingdom_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/f/fb/The_Legend_of_Zelda_Tears_of_the_Kingdom_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.zelda.com/tears-of-the-kingdom/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:17.892Z"
+  },
+  {
+    "slug": "the-legend-of-zelda-ocarina-of-time",
+    "title": "The Legend of Zelda: Ocarina of Time",
+    "alternativeTitles": [],
+    "shortDescription": "The Legend of Zelda: Ocarina of Time is a 1998 action-adventure game developed by Nintendo EAD for the Nintendo 64. It is the first Legend of Zelda game to feature 3D gameplay.",
+    "description": "The Legend of Zelda: Ocarina of Time is a 1998 action-adventure game developed by Nintendo EAD for the Nintendo 64. It is the first Legend of Zelda game to feature 3D gameplay. The player controls Link, a young Hylian who must travel through time to stop the evil Gerudo king Ganondorf from conquering the kingdom of Hyrule. From a third-person perspective, they explore an overworld and dungeons, converse with non-player characters, play songs on a magical ocarina, solve puzzles, and battle enemies and bosses. Ocarina of Time introduces context-sensitive controls and a targeting system to lock onto enemies.",
+    "releaseDate": "1998-11-21",
+    "releaseYear": 1998,
+    "releaseDateDisplay": "Nov 21, 1998",
+    "releaseStatus": "released",
+    "developers": [
+      "Nintendo EAD"
+    ],
+    "publishers": [
+      "Nintendo"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Classic",
+      "High Fantasy",
+      "Time Travel"
+    ],
+    "platforms": [
+      "Nintendo 64",
+      "Nintendo 3DS"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "third_person",
+    "ageRating": "ESRB E",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.nintendo.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 99,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 185000,
+    "estimatedHoursMain": 26,
+    "estimatedHoursCompletionist": 38,
+    "franchiseSlug": "the-legend-of-zelda",
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/5/57/The_Legend_of_Zelda_Ocarina_of_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/5/57/The_Legend_of_Zelda_Ocarina_of_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/5/57/The_Legend_of_Zelda_Ocarina_of_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.nintendo.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.116Z"
+  },
+  {
+    "slug": "super-mario-odyssey",
+    "title": "Super Mario Odyssey",
+    "alternativeTitles": [],
+    "shortDescription": "Super Mario Odyssey is a 2017 platform game developed and published by Nintendo for the Nintendo Switch. An installment in the Super Mario series, it follows Mario and his new ally Cappy—a sentient hat—as they journey across various kingdoms to save Princess Peach from Mario's nemesis Bowser's plans of forced marriage.",
+    "description": "Super Mario Odyssey is a 2017 platform game developed and published by Nintendo for the Nintendo Switch. An installment in the Super Mario series, it follows Mario and his new ally Cappy—a sentient hat—as they journey across various kingdoms to save Princess Peach from Mario's nemesis Bowser's plans of forced marriage. In contrast to the linear gameplay of prior entries, the game returns to the primarily open-ended, 3D platform gameplay featured in Super Mario 64 and Super Mario Sunshine.",
+    "releaseDate": "2017-10-27",
+    "releaseYear": 2017,
+    "releaseDateDisplay": "Oct 27, 2017",
+    "releaseStatus": "released",
+    "developers": [
+      "Nintendo EPD"
+    ],
+    "publishers": [
+      "Nintendo"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Platformer",
+      "Family",
+      "Exploration"
+    ],
+    "platforms": [
+      "Nintendo Switch"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Local Co-op"
+    ],
+    "isMultiplayer": true,
+    "perspective": "third_person",
+    "ageRating": "ESRB E10+",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://supermario.nintendo.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 97,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 170000,
+    "estimatedHoursMain": 12,
+    "estimatedHoursCompletionist": 62,
+    "franchiseSlug": "super-mario",
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/8/8d/Super_Mario_Odyssey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/8/8d/Super_Mario_Odyssey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/8/8d/Super_Mario_Odyssey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://supermario.nintendo.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.116Z"
+  },
+  {
+    "slug": "super-mario-64",
+    "title": "Super Mario 64",
+    "alternativeTitles": [],
+    "shortDescription": "Super Mario 64 is a 1996 platform game developed and published by Nintendo for the Nintendo 64. It is the first Super Mario game to feature 3D graphics, combining traditional Super Mario gameplay, visual style, and characters in a large open world.",
+    "description": "Super Mario 64 is a 1996 platform game developed and published by Nintendo for the Nintendo 64. It is the first Super Mario game to feature 3D graphics, combining traditional Super Mario gameplay, visual style, and characters in a large open world. In the game, Bowser invades Princess Peach's castle, kidnaps her, and hides the castle's Power Stars in different worlds inside magical paintings. As the player character, Mario, the player traverses levels and collects Power Stars to unlock areas of the castle, reach Bowser and rescue Peach.",
+    "releaseDate": "1996-06-23",
+    "releaseYear": 1996,
+    "releaseDateDisplay": "Jun 23, 1996",
+    "releaseStatus": "released",
+    "developers": [
+      "Nintendo EAD"
+    ],
+    "publishers": [
+      "Nintendo"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Classic",
+      "Platformer"
+    ],
+    "platforms": [
+      "Nintendo 64"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "third_person",
+    "ageRating": "ESRB E",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.nintendo.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 94,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 160000,
+    "estimatedHoursMain": 12,
+    "estimatedHoursCompletionist": 23,
+    "franchiseSlug": "super-mario",
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/e/e9/Super_Mario_64.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/e/e9/Super_Mario_64.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/e/e9/Super_Mario_64.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.nintendo.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.127Z"
+  },
+  {
+    "slug": "super-smash-bros-ultimate",
+    "title": "Super Smash Bros. Ultimate",
+    "alternativeTitles": [],
+    "shortDescription": "Super Smash Bros. Ultimate is a 2018 crossover fighting game developed by Bandai Namco Studios and Sora Ltd.",
+    "description": "Super Smash Bros. Ultimate is a 2018 crossover fighting game developed by Bandai Namco Studios and Sora Ltd. and published by Nintendo for the Nintendo Switch. It is the fifth installment in the Super Smash Bros. series, succeeding Super Smash Bros. for Nintendo 3DS and Wii U (2014). The game follows the series' traditional style of gameplay, in which players control one of the various characters and use attacks to weaken their opponents and knock them out of an arena. It features a wide variety of game modes, including a single-player campaign and multiplayer versus modes. Ultimate features 74 playable fighters, including all characters from previous Super Smash Bros. games as well as newcomers. The roster ranges from Nintendo characters to those from third-party franchises.",
+    "releaseDate": "2018-12-07",
+    "releaseYear": 2018,
+    "releaseDateDisplay": "Dec 7, 2018",
+    "releaseStatus": "released",
+    "developers": [
+      "Bandai Namco Studios",
+      "Sora Ltd."
+    ],
+    "publishers": [
+      "Nintendo"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "themes": [
+      "Fighting",
+      "Multiplayer",
+      "Party"
+    ],
+    "platforms": [
+      "Nintendo Switch"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Multiplayer",
+      "Local Co-op",
+      "Online PvP"
+    ],
+    "isMultiplayer": true,
+    "perspective": "side_scrolling",
+    "ageRating": "ESRB E10+",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.smashbros.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 93,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 155000,
+    "estimatedHoursMain": 20,
+    "estimatedHoursCompletionist": 100,
+    "franchiseSlug": null,
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/5/50/Super_Smash_Bros._Ultimate.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/5/50/Super_Smash_Bros._Ultimate.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/5/50/Super_Smash_Bros._Ultimate.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.smashbros.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.127Z"
+  },
+  {
+    "slug": "mario-kart-8-deluxe",
+    "title": "Mario Kart 8 Deluxe",
+    "alternativeTitles": [],
+    "shortDescription": "Mario Kart 8 is a 2014 kart racing game developed and published by Nintendo for the Wii U. It retains the gameplay of previous Mario Kart games, with players controlling characters from the Mario series and other Nintendo characters in races around tracks.",
+    "description": "Mario Kart 8 is a 2014 kart racing game developed and published by Nintendo for the Wii U. It retains the gameplay of previous Mario Kart games, with players controlling characters from the Mario series and other Nintendo characters in races around tracks. Tracks are themed around locales from the Super Mario series populated with power-ups that help players gain advantages in races. Different difficulties are selectable prior to a race; harder difficulties make gameplay faster. In the new anti-gravity sequences, players drive on walls and ceilings. Mario Kart 8 contains a variety of single-player and local and online multiplayer game modes, including Grand Prix racing and arena-based battle modes.",
+    "releaseDate": "2017-04-28",
+    "releaseYear": 2017,
+    "releaseDateDisplay": "Apr 28, 2017",
+    "releaseStatus": "released",
+    "developers": [
+      "Nintendo EPD"
+    ],
+    "publishers": [
+      "Nintendo"
+    ],
+    "genres": [
+      "Racing"
+    ],
+    "themes": [
+      "Arcade",
+      "Multiplayer",
+      "Family"
+    ],
+    "platforms": [
+      "Nintendo Switch"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Multiplayer",
+      "Local Co-op",
+      "Online PvP"
+    ],
+    "isMultiplayer": true,
+    "perspective": "third_person",
+    "ageRating": "ESRB E",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://mariokart8.nintendo.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 92,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 175000,
+    "estimatedHoursMain": 12,
+    "estimatedHoursCompletionist": 55,
+    "franchiseSlug": "super-mario",
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/b/b5/MarioKart8Boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/b/b5/MarioKart8Boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/b/b5/MarioKart8Boxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://mariokart8.nintendo.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.127Z"
+  },
+  {
+    "slug": "metroid-prime",
+    "title": "Metroid Prime",
+    "alternativeTitles": [],
+    "shortDescription": "Metroid Prime is a 2002 action-adventure game developed by Retro Studios and published by Nintendo for the GameCube. It is the fifth main Metroid game, and the first to use 3D computer graphics and a first-person perspective.",
+    "description": "Metroid Prime is a 2002 action-adventure game developed by Retro Studios and published by Nintendo for the GameCube. It is the fifth main Metroid game, and the first to use 3D computer graphics and a first-person perspective. It was released in North America in November 2002 and in Japan and Europe the following year. Along with the Game Boy Advance game Metroid Fusion, released simultaneously in North America, Prime marked the return of the Metroid series after an eight-year hiatus following Super Metroid (1994).",
+    "releaseDate": "2002-11-17",
+    "releaseYear": 2002,
+    "releaseDateDisplay": "Nov 17, 2002",
+    "releaseStatus": "released",
+    "developers": [
+      "Retro Studios"
+    ],
+    "publishers": [
+      "Nintendo"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Classic",
+      "Sci-Fi",
+      "Metroidvania"
+    ],
+    "platforms": [
+      "GameCube",
+      "Nintendo Switch"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "first_person",
+    "ageRating": "ESRB T",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.nintendo.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 97,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 95000,
+    "estimatedHoursMain": 14,
+    "estimatedHoursCompletionist": 18,
+    "franchiseSlug": null,
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/b/ba/MetroidPrimebox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/b/ba/MetroidPrimebox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/b/ba/MetroidPrimebox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.nintendo.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.212Z"
+  },
+  {
+    "slug": "shadow-of-the-colossus",
+    "title": "Shadow of the Colossus",
+    "alternativeTitles": [],
+    "shortDescription": "Shadow of the Colossus is a 2018 action-adventure game developed by Bluepoint Games and published by Sony Interactive Entertainment for the PlayStation 4. It is a remake of the original game developed by Team Ico and released in 2005 for the PlayStation 2.",
+    "description": "Shadow of the Colossus is a 2018 action-adventure game developed by Bluepoint Games and published by Sony Interactive Entertainment for the PlayStation 4. It is a remake of the original game developed by Team Ico and released in 2005 for the PlayStation 2. The remake's development was led by Bluepoint, who developed the earlier PlayStation 3 remaster, with assistance from Japan Studio. The developers remade the visuals from the ground up using ultra-high definition art assets, while retaining the same gameplay from the original title aside from the introduction of a new control scheme. The game received critical acclaim.",
+    "releaseDate": "2018-02-06",
+    "releaseYear": 2018,
+    "releaseDateDisplay": "Feb 6, 2018",
+    "releaseStatus": "released",
+    "developers": [
+      "Bluepoint Games",
+      "Team Ico"
+    ],
+    "publishers": [
+      "Sony Interactive Entertainment"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Atmospheric",
+      "Boss Rush",
+      "Remake"
+    ],
+    "platforms": [
+      "PlayStation 2",
+      "PlayStation 3",
+      "PlayStation 4"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "third_person",
+    "ageRating": "ESRB T",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.playstation.com/en-us/games/shadow-of-the-colossus/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 91,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 120000,
+    "estimatedHoursMain": 7,
+    "estimatedHoursCompletionist": 24,
+    "franchiseSlug": null,
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/a/a4/ShadowOfTheColossus2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/a/a4/ShadowOfTheColossus2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/a/a4/ShadowOfTheColossus2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.playstation.com/en-us/games/shadow-of-the-colossus/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.363Z"
+  },
+  {
+    "slug": "gran-turismo-7",
+    "title": "Gran Turismo 7",
+    "alternativeTitles": [],
+    "shortDescription": "Gran Turismo 7 is a 2022 sim racing video game developed by Polyphony Digital and published by Sony Interactive Entertainment. It is the eighth main installment and the thirteenth overall in the Gran Turismo series, following Gran Turismo Sport (2017).",
+    "description": "Gran Turismo 7 is a 2022 sim racing video game developed by Polyphony Digital and published by Sony Interactive Entertainment. It is the eighth main installment and the thirteenth overall in the Gran Turismo series, following Gran Turismo Sport (2017). The game was released for the PlayStation 4 and PlayStation 5. Gran Turismo 7 features virtual reality (VR) support with PlayStation VR2 through a free in-game update.",
+    "releaseDate": "2022-03-04",
+    "releaseYear": 2022,
+    "releaseDateDisplay": "Mar 4, 2022",
+    "releaseStatus": "released",
+    "developers": [
+      "Polyphony Digital"
+    ],
+    "publishers": [
+      "Sony Interactive Entertainment"
+    ],
+    "genres": [
+      "Racing",
+      "Simulation"
+    ],
+    "themes": [
+      "Motorsport",
+      "Cars",
+      "Simulation"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PlayStation 5"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Multiplayer",
+      "Online PvP"
+    ],
+    "isMultiplayer": true,
+    "perspective": "first_person",
+    "ageRating": "ESRB E",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.gran-turismo.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 87,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 88000,
+    "estimatedHoursMain": 28,
+    "estimatedHoursCompletionist": 90,
+    "franchiseSlug": null,
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/1/14/Gran_Turismo_7_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/1/14/Gran_Turismo_7_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/1/14/Gran_Turismo_7_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.gran-turismo.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.279Z"
+  },
+  {
+    "slug": "astro-bot",
+    "title": "Astro Bot",
+    "alternativeTitles": [],
+    "shortDescription": "Astro Bot is a 2024 platform game developed by Team Asobi and published by Sony Interactive Entertainment for the PlayStation 5 in celebration of PlayStation's 30th anniversary. It is the fifth game in the Astro Bot series, following Astro's Playroom (2020), and Team Asobi's first game since its separation from Japan Studio.",
+    "description": "Astro Bot is a 2024 platform game developed by Team Asobi and published by Sony Interactive Entertainment for the PlayStation 5 in celebration of PlayStation's 30th anniversary. It is the fifth game in the Astro Bot series, following Astro's Playroom (2020), and Team Asobi's first game since its separation from Japan Studio.",
+    "releaseDate": "2024-09-06",
+    "releaseYear": 2024,
+    "releaseDateDisplay": "Sep 6, 2024",
+    "releaseStatus": "released",
+    "developers": [
+      "Team Asobi"
+    ],
+    "publishers": [
+      "Sony Interactive Entertainment"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Platformer",
+      "Family",
+      "PlayStation"
+    ],
+    "platforms": [
+      "PlayStation 5"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "third_person",
+    "ageRating": "ESRB E10+",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.playstation.com/en-us/games/astro-bot/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 94,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 98000,
+    "estimatedHoursMain": 11,
+    "estimatedHoursCompletionist": 18,
+    "franchiseSlug": null,
+    "isFeatured": false,
+    "isTrending": true,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/a/a9/Astro_Bot_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/a/a9/Astro_Bot_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/a/a9/Astro_Bot_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.playstation.com/en-us/games/astro-bot/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.299Z"
+  },
+  {
+    "slug": "final-fantasy-x",
+    "title": "Final Fantasy X",
+    "alternativeTitles": [],
+    "shortDescription": "Final Fantasy X is a 2001 role-playing video game developed and published by Square for PlayStation 2. The tenth main installment in the Final Fantasy series, it is the first game in the series to feature fully three-dimensional areas, and voice acting.",
+    "description": "Final Fantasy X is a 2001 role-playing video game developed and published by Square for PlayStation 2. The tenth main installment in the Final Fantasy series, it is the first game in the series to feature fully three-dimensional areas, and voice acting. Final Fantasy X replaces the Active Time Battle (ATB) system with the \"Conditional Turn-Based Battle\" (CTB) system, and uses a new leveling system called the \"Sphere Grid\".",
+    "releaseDate": "2001-07-19",
+    "releaseYear": 2001,
+    "releaseDateDisplay": "Jul 19, 2001",
+    "releaseStatus": "released",
+    "developers": [
+      "Square"
+    ],
+    "publishers": [
+      "Square Enix"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "themes": [
+      "Classic",
+      "Fantasy",
+      "Turn-Based"
+    ],
+    "platforms": [
+      "PlayStation 2",
+      "PlayStation 3",
+      "PlayStation 4",
+      "Nintendo Switch",
+      "PC"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "third_person",
+    "ageRating": "ESRB T",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.square-enix-games.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 92,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 115000,
+    "estimatedHoursMain": 46,
+    "estimatedHoursCompletionist": 150,
+    "franchiseSlug": "final-fantasy",
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/a/a7/Ffxboxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/a/a7/Ffxboxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/a/a7/Ffxboxart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.square-enix-games.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.299Z"
+  },
+  {
+    "slug": "god-of-war-iii",
+    "title": "God of War III",
+    "alternativeTitles": [],
+    "shortDescription": "God of War III is a 2010 action-adventure game developed by Santa Monica Studio and published by Sony Computer Entertainment. First released for the PlayStation 3 on March 16, 2010, it is the fifth installment in the God of War series, the eighth chronologically, the sequel to 2007's God of War II, and the first mainline title to be produced without the involvement of series creator David Jaffe.",
+    "description": "God of War III is a 2010 action-adventure game developed by Santa Monica Studio and published by Sony Computer Entertainment. First released for the PlayStation 3 on March 16, 2010, it is the fifth installment in the God of War series, the eighth chronologically, the sequel to 2007's God of War II, and the first mainline title to be produced without the involvement of series creator David Jaffe. Loosely based on Greek mythology, the game is set in ancient Greece with vengeance as its central motif. The player controls the protagonist Kratos, the former God of War, after his betrayal at the hands of Zeus, King of the Olympian gods, whom he learned was his father. Reigniting the Great War, Kratos ascends Mount Olympus until he is abandoned by the Titan Gaia. Guided by Athena's spirit, Kratos battles monsters, gods, and Titans in a search for Pandora, without whom he cannot open Pandora's Box, defeat Zeus, and end the reign of the Olympian gods to have his revenge.",
+    "releaseDate": "2010-03-16",
+    "releaseYear": 2010,
+    "releaseDateDisplay": "Mar 16, 2010",
+    "releaseStatus": "released",
+    "developers": [
+      "Santa Monica Studio"
+    ],
+    "publishers": [
+      "Sony Computer Entertainment"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Mythology",
+      "Classic",
+      "Spectacle"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 4"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "third_person",
+    "ageRating": "ESRB M",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.playstation.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 92,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 105000,
+    "estimatedHoursMain": 10,
+    "estimatedHoursCompletionist": 19,
+    "franchiseSlug": "god-of-war",
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/8/8b/God_of_War_III_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/8/8b/God_of_War_III_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/8/8b/God_of_War_III_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.playstation.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.299Z"
+  },
+  {
+    "slug": "halo-combat-evolved",
+    "title": "Halo: Combat Evolved",
+    "alternativeTitles": [],
+    "shortDescription": "Halo: Combat Evolved is a 2001 first-person shooter game developed by Bungie and published by Microsoft Game Studios. The game was released on November 15, 2001 for the Xbox, with ports to Microsoft Windows and Mac OS X released in 2003.",
+    "description": "Halo: Combat Evolved is a 2001 first-person shooter game developed by Bungie and published by Microsoft Game Studios. The game was released on November 15, 2001 for the Xbox, with ports to Microsoft Windows and Mac OS X released in 2003. It is the first installment in the Halo franchise. Set in the 26th century, players assume the role of Master Chief, a cybernetically enhanced supersoldier. Accompanied by an artificial intelligence construct named Cortana and the human forces of the United Nations Space Command, players battle against an alien theocracy known as the Covenant while they attempt to uncover the secrets of the eponymous Halo, a ring-shaped artificial world.",
+    "releaseDate": "2001-11-15",
+    "releaseYear": 2001,
+    "releaseDateDisplay": "Nov 15, 2001",
+    "releaseStatus": "released",
+    "developers": [
+      "Bungie"
+    ],
+    "publishers": [
+      "Microsoft Game Studios"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "themes": [
+      "Sci-Fi",
+      "Classic",
+      "Shooter"
+    ],
+    "platforms": [
+      "Xbox",
+      "Xbox 360",
+      "PC"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Co-op",
+      "Multiplayer"
+    ],
+    "isMultiplayer": true,
+    "perspective": "first_person",
+    "ageRating": "ESRB M",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.halowaypoint.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 97,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 140000,
+    "estimatedHoursMain": 10,
+    "estimatedHoursCompletionist": 18,
+    "franchiseSlug": "halo",
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/8/80/Halo_-_Combat_Evolved_%28XBox_version_-_box_art%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/8/80/Halo_-_Combat_Evolved_%28XBox_version_-_box_art%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/8/80/Halo_-_Combat_Evolved_%28XBox_version_-_box_art%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.halowaypoint.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.298Z"
+  },
+  {
+    "slug": "halo-3",
+    "title": "Halo 3",
+    "alternativeTitles": [],
+    "shortDescription": "Halo 3 is a 2007 first-person shooter video game developed by Bungie for the Xbox 360 console. The third installment in the Halo franchise following Halo: Combat Evolved (2001) and Halo 2 (2004), the game's story centers on the interstellar war between 26th-century humanity, a collection of alien races known as the Covenant, and the alien parasite known as the Flood.",
+    "description": "Halo 3 is a 2007 first-person shooter video game developed by Bungie for the Xbox 360 console. The third installment in the Halo franchise following Halo: Combat Evolved (2001) and Halo 2 (2004), the game's story centers on the interstellar war between 26th-century humanity, a collection of alien races known as the Covenant, and the alien parasite known as the Flood. The player assumes the role of the Master Chief, a physically enhanced supersoldier, as he battles the Covenant and the Flood. In cooperative play, other human players assume the role of allied alien soldiers. The game features vehicles, weapons, and gameplay elements familiar and new to the series, as well as the addition of saved gameplay films, file sharing, and the Forge map editor—a utility which allows the player to perform modifications to multiplayer levels.",
+    "releaseDate": "2007-09-25",
+    "releaseYear": 2007,
+    "releaseDateDisplay": "Sep 25, 2007",
+    "releaseStatus": "released",
+    "developers": [
+      "Bungie"
+    ],
+    "publishers": [
+      "Microsoft Game Studios"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "themes": [
+      "Sci-Fi",
+      "Classic",
+      "Shooter"
+    ],
+    "platforms": [
+      "Xbox 360",
+      "Xbox One",
+      "PC"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Co-op",
+      "Multiplayer",
+      "Online PvP"
+    ],
+    "isMultiplayer": true,
+    "perspective": "first_person",
+    "ageRating": "ESRB M",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.halowaypoint.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 94,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 165000,
+    "estimatedHoursMain": 8,
+    "estimatedHoursCompletionist": 24,
+    "franchiseSlug": "halo",
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/b/b4/Halo_3_final_boxshot.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/b/b4/Halo_3_final_boxshot.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/b/b4/Halo_3_final_boxshot.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.halowaypoint.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.668Z"
+  },
+  {
+    "slug": "chrono-trigger",
+    "title": "Chrono Trigger",
+    "alternativeTitles": [],
+    "shortDescription": "Chrono Trigger is a 1995 role-playing video game developed and published by Square for the Super Nintendo Entertainment System. It is the first installment of the Chrono series.",
+    "description": "Chrono Trigger is a 1995 role-playing video game developed and published by Square for the Super Nintendo Entertainment System. It is the first installment of the Chrono series. The game's plot follows a group of adventurers who travel through time to prevent a global catastrophe.",
+    "releaseDate": "1995-03-11",
+    "releaseYear": 1995,
+    "releaseDateDisplay": "Mar 11, 1995",
+    "releaseStatus": "released",
+    "developers": [
+      "Square"
+    ],
+    "publishers": [
+      "Square Enix"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "themes": [
+      "Classic",
+      "Time Travel",
+      "Turn-Based"
+    ],
+    "platforms": [
+      "SNES",
+      "PlayStation 1",
+      "Nintendo DS",
+      "PC"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "top_down",
+    "ageRating": "ESRB E10+",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.square-enix-games.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 92,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 140000,
+    "estimatedHoursMain": 23,
+    "estimatedHoursCompletionist": 41,
+    "franchiseSlug": null,
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/a/a7/Chrono_Trigger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/a/a7/Chrono_Trigger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/a/a7/Chrono_Trigger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.square-enix-games.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.440Z"
+  },
+  {
+    "slug": "super-metroid",
+    "title": "Super Metroid",
+    "alternativeTitles": [],
+    "shortDescription": "Super Metroid is a 1994 action-adventure game developed by Nintendo and Intelligent Systems and published by Nintendo for the Super Nintendo Entertainment System (SNES). It is the third Metroid game, following the Game Boy game Metroid II: Return of Samus (1991).",
+    "description": "Super Metroid is a 1994 action-adventure game developed by Nintendo and Intelligent Systems and published by Nintendo for the Super Nintendo Entertainment System (SNES). It is the third Metroid game, following the Game Boy game Metroid II: Return of Samus (1991). The player controls bounty hunter Samus Aran, who travels to the planet Zebes to retrieve an infant Metroid creature stolen by the Space Pirate leader Ridley.",
+    "releaseDate": "1994-03-19",
+    "releaseYear": 1994,
+    "releaseDateDisplay": "Mar 19, 1994",
+    "releaseStatus": "released",
+    "developers": [
+      "Nintendo R&D1"
+    ],
+    "publishers": [
+      "Nintendo"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Classic",
+      "Metroidvania",
+      "Sci-Fi"
+    ],
+    "platforms": [
+      "SNES",
+      "Nintendo Switch"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "side_scrolling",
+    "ageRating": "ESRB E",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.nintendo.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 96,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 115000,
+    "estimatedHoursMain": 8,
+    "estimatedHoursCompletionist": 12,
+    "franchiseSlug": null,
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/e/e4/Smetroidbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/e/e4/Smetroidbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/e/e4/Smetroidbox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.nintendo.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.444Z"
+  },
+  {
+    "slug": "castlevania-symphony-of-the-night",
+    "title": "Castlevania: Symphony of the Night",
+    "alternativeTitles": [],
+    "shortDescription": "Castlevania: Symphony of the Night is a 1997 action role-playing game developed and published by Konami for the PlayStation and Sega Saturn. It is a direct sequel to Castlevania: Rondo of Blood, set five years after its events.",
+    "description": "Castlevania: Symphony of the Night is a 1997 action role-playing game developed and published by Konami for the PlayStation and Sega Saturn. It is a direct sequel to Castlevania: Rondo of Blood, set five years after its events. It was directed and produced by Toru Hagihara, with Koji Igarashi acting as assistant director.",
+    "releaseDate": "1997-03-20",
+    "releaseYear": 1997,
+    "releaseDateDisplay": "Mar 20, 1997",
+    "releaseStatus": "released",
+    "developers": [
+      "Konami"
+    ],
+    "publishers": [
+      "Konami"
+    ],
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "themes": [
+      "Classic",
+      "Gothic",
+      "Metroidvania"
+    ],
+    "platforms": [
+      "PlayStation 1",
+      "PlayStation 4",
+      "Xbox 360"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "side_scrolling",
+    "ageRating": "ESRB T",
+    "ageRatingDescription": null,
+    "officialWebsite": "https://www.konami.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 93,
+    "criticSource": "Metacritic",
+    "criticUrl": null,
+    "recommendations": 125000,
+    "estimatedHoursMain": 9,
+    "estimatedHoursCompletionist": 16,
+    "franchiseSlug": null,
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/c/cf/Castlevania_SOTN_PAL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/c/cf/Castlevania_SOTN_PAL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "header": "https://upload.wikimedia.org/wikipedia/en/c/cf/Castlevania_SOTN_PAL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Official Site",
+        "url": "https://www.konami.com/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-21T15:21:18.447Z"
+  }
+]
