@@ -11,10 +11,11 @@ import { createSupabaseBrowserClient, isBrowserSupabaseConfigured } from '@/lib/
 export function LoginClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get('next') || '/discover';
+  const rawNext = searchParams.get('next');
+  const next = rawNext && rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/';
   const callbackError = searchParams.get('error');
 
-  const { setUser, authMode } = useAuth();
+  const { setUser, refreshUser, authMode } = useAuth();
   const { toast } = useToast();
 
   const [email, setEmail] = useState('');
@@ -22,7 +23,11 @@ export function LoginClient() {
   const [rememberMe, setRememberMe] = useState(true);
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState<string | null>(
-    callbackError ? 'Authentication callback failed. Please try again.' : null
+    callbackError
+      ? callbackError === 'auth_callback_failed'
+        ? 'Authentication callback failed. Please try again.'
+        : callbackError
+      : null
   );
   const [submitting, setSubmitting] = useState(false);
   const [oauthLoading, setOauthLoading] = useState(false);
@@ -41,6 +46,7 @@ export function LoginClient() {
           setError(authError.message);
           return;
         }
+        await refreshUser();
         toast('Welcome back to GameVault.', 'success');
         router.push(next);
         router.refresh();

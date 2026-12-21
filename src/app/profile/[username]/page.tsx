@@ -10,9 +10,9 @@ import {
   Settings,
   Globe,
 } from 'lucide-react';
-import { getCurrentUser } from '@/lib/auth';
+import { getCurrentUser, getUserByUsername } from '@/lib/auth';
 import { getAllGames } from '@/lib/db/catalog';
-import { getLocalUserByUsername, readStore } from '@/lib/db/store';
+import { readStore } from '@/lib/db/store';
 import { GameImage } from '@/components/game-image';
 import { StarRating } from '@/components/star-rating';
 
@@ -25,7 +25,7 @@ export default async function ProfilePage({
 }) {
   const { username } = await params;
   const [profile, viewer, store, games] = await Promise.all([
-    getLocalUserByUsername(username),
+    getUserByUsername(username),
     getCurrentUser(),
     readStore(),
     getAllGames(),

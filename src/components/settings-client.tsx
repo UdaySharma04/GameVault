@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Loader2, Save, KeyRound, Trash2, ShieldAlert, Lock, Globe } from 'lucide-react';
 import { useAuth, useToast } from '@/components/providers';
+import { createSupabaseBrowserClient, isBrowserSupabaseConfigured } from '@/lib/db/supabase-browser';
 
 export function SettingsClient() {
   const router = useRouter();
@@ -75,8 +76,25 @@ export function SettingsClient() {
 
   const changePassword = async (e: FormEvent) => {
     e.preventDefault();
+    if (newPassword.length < 6) {
+      toast('New password must be at least 6 characters.', 'error');
+      return;
+    }
     setSavingPass(true);
     try {
+      if (isBrowserSupabaseConfigured()) {
+        const supabase = createSupabaseBrowserClient()!;
+        const { error: err } = await supabase.auth.updateUser({ password: newPassword });
+        if (err) {
+          toast(err.message, 'error');
+          return;
+        }
+        setCurrentPassword('');
+        setNewPassword('');
+        toast('Password updated successfully.', 'success');
+        return;
+      }
+
       const res = await fetch('/api/account', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
@@ -234,13 +252,13 @@ export function SettingsClient() {
       </form>
 
       {/* Password Form */}
-      {authMode === 'local' && (
-        <form onSubmit={changePassword} className="surface-card space-y-4 rounded-2xl p-6">
-          <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-[#F2F3F5]">
-            <KeyRound className="h-4 w-4 text-[#D4A853]" />
-            Change Password
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <form onSubmit={changePassword} className="surface-card space-y-4 rounded-2xl p-6">
+        <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-[#F2F3F5]">
+          <KeyRound className="h-4 w-4 text-[#D4A853]" />
+          Change Password
+        </h2>
+        <div className={`grid grid-cols-1 gap-4 ${authMode === 'local' ? 'sm:grid-cols-2' : ''}`}>
+          {authMode === 'local' && (
             <input
               type="password"
               required
@@ -249,25 +267,25 @@ export function SettingsClient() {
               placeholder="Current password"
               className="w-full rounded-xl border border-white/10 bg-[#090A0C] px-3.5 py-2.5 text-sm text-[#F2F3F5] focus:border-[#D4A853] focus:outline-none"
             />
-            <input
-              type="password"
-              required
-              minLength={6}
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="New password (min 6 chars)"
-              className="w-full rounded-xl border border-white/10 bg-[#090A0C] px-3.5 py-2.5 text-sm text-[#F2F3F5] focus:border-[#D4A853] focus:outline-none"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={savingPass}
-            className="rounded-xl border border-white/15 bg-white/[0.05] px-5 py-2.5 text-xs font-semibold text-[#F2F3F5] hover:border-[#D4A853]/50"
-          >
-            {savingPass ? 'Updating...' : 'Update Password'}
-          </button>
-        </form>
-      )}
+          )}
+          <input
+            type="password"
+            required
+            minLength={6}
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            placeholder="New password (min 6 chars)"
+            className="w-full rounded-xl border border-white/10 bg-[#090A0C] px-3.5 py-2.5 text-sm text-[#F2F3F5] focus:border-[#D4A853] focus:outline-none"
+          />
+        </div>
+        <button
+          type="submit"
+          disabled={savingPass}
+          className="rounded-xl border border-white/15 bg-white/[0.05] px-5 py-2.5 text-xs font-semibold text-[#F2F3F5] hover:border-[#D4A853]/50"
+        >
+          {savingPass ? 'Updating...' : 'Update Password'}
+        </button>
+      </form>
 
       {/* Danger Zone */}
       <div className="rounded-2xl border border-[#C96A6A]/35 bg-[#C96A6A]/[0.06] p-6">

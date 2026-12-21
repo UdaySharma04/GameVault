@@ -22,7 +22,7 @@ function getPasswordStrength(pw: string): { label: string; score: number; color:
 
 export function SignupClient() {
   const router = useRouter();
-  const { setUser, authMode } = useAuth();
+  const { setUser, refreshUser, authMode } = useAuth();
   const { toast } = useToast();
 
   const [displayName, setDisplayName] = useState('');
@@ -36,6 +36,8 @@ export function SignupClient() {
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [oauthLoading, setOauthLoading] = useState(false);
 
   const supabaseReady = isBrowserSupabaseConfigured();
   const strength = getPasswordStrength(password);
@@ -80,11 +82,11 @@ export function SignupClient() {
     try {
       if (supabaseReady) {
         const supabase = createSupabaseBrowserClient()!;
-        const { error: authError } = await supabase.auth.signUp({
+        const { data: signUpData, error: authError } = await supabase.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/auth/callback?next=/discover`,
+            emailRedirectTo: `${window.location.origin}/auth/callback?next=/`,
             data: {
               display_name: displayName.trim(),
               username: username.trim().toLowerCase(),
@@ -93,6 +95,18 @@ export function SignupClient() {
         });
         if (authError) {
           setError(authError.message);
+          return;
+        }
+        // Supabase returns an empty identities array when email is already registered
+        if (signUpData.user && signUpData.user.identities && signUpData.user.identities.length === 0) {
+          setError('An account with that email already exists. Try signing in instead.');
+          return;
+        }
+        if (signUpData.session) {
+          await refreshUser();
+          toast(`Welcome to GameVault, ${displayName.trim()}!`, 'success');
+          router.push('/');
+          router.refresh();
           return;
         }
         setSuccessMsg(
@@ -119,7 +133,7 @@ export function SignupClient() {
       }
       setUser(data.user);
       toast(`Welcome to GameVault, ${data.user.displayName}!`, 'success');
-      router.push('/discover');
+      router.push('/');
       router.refresh();
     } catch {
       setError('Unable to create account right now.');
@@ -133,11 +147,36 @@ export function SignupClient() {
       toast('Configure Supabase OAuth credentials in .env.local to enable Google Sign Up.', 'info');
       return;
     }
+    setOauthLoading(true);
     const supabase = createSupabaseBrowserClient()!;
-    await supabase.auth.signInWithOAuth({
+    const { error: oauthErr } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=/discover` },
+      options: { redirectTo: `${window.location.origin}/auth/callback?next=/` },
     });
+    if (oauthErr) {
+      setError(oauthErr.message);
+      setOauthLoading(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    if (!supabaseReady || !email) return;
+    setResending(true);
+    try {
+      const supabase = createSupabaseBrowserClient()!;
+      const { error: resendErr } = await supabase.auth.resend({
+        type: 'signup',
+        email,
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=/` },
+      });
+      if (resendErr) {
+        toast(resendErr.message, 'error');
+      } else {
+        toast('Verification email resent. Check your inbox.', 'success');
+      }
+    } finally {
+      setResending(false);
+    }
   };
 
   return (
@@ -149,17 +188,35 @@ export function SignupClient() {
       <button
         type="button"
         onClick={handleGoogleSignup}
-        className="mb-5 flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-[#F2F3F5] transition-colors hover:border-white/25 hover:bg-white/[0.08]"
+        disabled={oauthLoading}
+        className="mb-5 flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-[#F2F3F5] transition-colors hover:border-white/25 hover:bg-white/[0.08] disabled:opacity-60"
       >
-        <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.9 3.4 14.7 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z" />
-        </svg>
+        {oauthLoading ? (
+          <Loader2 className="h-4 w-4 animate-spin" />
+        ) : (
+          <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.9 3.4 14.7 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z" />
+          </svg>
+        )}
         Sign up with Google
       </button>
 
       {successMsg ? (
-        <div className="rounded-xl border border-[#6AB08A]/40 bg-[#6AB08A]/10 p-4 text-sm text-[#B7E4C7]">
-          {successMsg}
+        <div className="space-y-3 rounded-xl border border-[#6AB08A]/40 bg-[#6AB08A]/10 p-4 text-sm text-[#B7E4C7]">
+          <p>{successMsg}</p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={handleResendVerification}
+              disabled={resending}
+              className="rounded-lg border border-[#6AB08A]/40 px-3 py-1.5 text-xs font-medium text-[#B7E4C7] hover:bg-[#6AB08A]/15 disabled:opacity-60"
+            >
+              {resending ? 'Resending...' : 'Resend verification email'}
+            </button>
+            <Link href="/login" className="text-xs font-medium text-[#D4A853] hover:underline">
+              Go to Sign In →
+            </Link>
+          </div>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">

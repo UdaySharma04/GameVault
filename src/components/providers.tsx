@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { CheckCircle2, Info, AlertCircle, X } from 'lucide-react';
+import { createSupabaseBrowserClient, isBrowserSupabaseConfigured } from '@/lib/db/supabase-browser';
 import type { UserProfile } from '@/lib/types';
 
 type ToastKind = 'success' | 'error' | 'info';
@@ -91,10 +92,35 @@ export function AppProviders({
   }, []);
 
   const logout = useCallback(async () => {
+    if (isBrowserSupabaseConfigured()) {
+      const supabase = createSupabaseBrowserClient();
+      if (supabase) {
+        await supabase.auth.signOut();
+      }
+    }
     await fetch('/api/auth/logout', { method: 'POST' });
     setUser(null);
     toast('Signed out of GameVault.', 'info');
   }, [toast]);
+
+  // Keep client auth state synchronized with Supabase Auth session changes
+  useEffect(() => {
+    if (!isBrowserSupabaseConfigured()) return;
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) return;
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+        refreshUser();
+      } else if (event === 'SIGNED_OUT') {
+        setUser(null);
+      }
+    });
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, [refreshUser]);
 
   const openAuthModal = useCallback((defaultTab: 'login' | 'register' = 'login') => {
     setAuthModalTab(defaultTab);
