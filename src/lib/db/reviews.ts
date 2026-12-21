@@ -1,51 +1,71 @@
+
 import crypto from 'node:crypto';
 import { mutateStore, readStore } from '@/lib/db/store';
-import { createSupabaseServerClient, isSupabaseConfigured } from '@/lib/db/supabase';
+import {
+  createSupabaseServerClient,
+  createSupabaseAdminClient,
+  isSupabaseConfigured,
+} from '@/lib/db/supabase';
 import type { ReviewEntry, ReviewReport, UserProfile } from '@/lib/types';
+
+type ProfileRow = {
+  username?: string | null;
+  display_name?: string | null;
+  is_critic?: boolean | null;
+};
+
+type GameRow = {
+  slug?: string | null;
+  title?: string | null;
+  artwork?: Array<{ url?: string | null; kind?: string | null }> | null;
+};
 
 type SupabaseReviewRow = {
   id: string;
   user_id: string;
-  game_slug: string | null;
-  game_title: string | null;
-  game_cover: string | null;
+  game_id: string;
   title: string | null;
   body: string;
   rating: number | null;
   contains_spoilers: boolean;
   platform_played: string | null;
   likes_count: number;
-  moderation_status?: string | null;
   created_at: string;
   updated_at: string;
-  profiles?:
-    | {
-        username?: string | null;
-        display_name?: string | null;
-        is_critic?: boolean | null;
-      }
-    | Array<{
-        username?: string | null;
-        display_name?: string | null;
-        is_critic?: boolean | null;
-      }>
-    | null;
+  profiles?: ProfileRow | ProfileRow[] | null;
+  games?: GameRow | GameRow[] | null;
 };
 
-function mapSupabaseReview(row: SupabaseReviewRow, likedIds: Set<string>): ReviewEntry {
-  const profile = Array.isArray(row.profiles) ? row.profiles[0] : row.profiles;
+function first<T>(value: T | T[] | null | undefined): T | null {
+  if (!value) return null;
+  return Array.isArray(value) ? value[0] ?? null : value;
+}
+
+function mapSupabaseReview(
+  row: SupabaseReviewRow,
+  likedIds: Set<string>
+): ReviewEntry {
+  const profile = first(row.profiles);
+  const game = first(row.games);
+  const cover =
+    game?.artwork?.find((item) => item.kind === 'cover')?.url || '';
+
   return {
     id: row.id,
     userId: row.user_id,
     username: profile?.username || 'player',
-    displayName: profile?.display_name || profile?.username || 'Player',
+    displayName:
+      profile?.display_name || profile?.username || 'Player',
     isCritic: Boolean(profile?.is_critic),
-    gameSlug: row.game_slug || '',
-    gameTitle: row.game_title || row.game_slug || '',
-    gameCover: row.game_cover || '',
+    gameSlug: game?.slug || '',
+    gameTitle: game?.title || '',
+    gameCover: cover,
     title: row.title || '',
     body: row.body,
-    rating: row.rating !== null && row.rating !== undefined ? Number(row.rating) : null,
+    rating:
+      row.rating !== null && row.rating !== undefined
+        ? Number(row.rating)
+        : null,
     containsSpoilers: Boolean(row.contains_spoilers),
     platformPlayed: row.platform_played,
     likesCount: Number(row.likes_count || 0),
@@ -55,6 +75,65 @@ function mapSupabaseReview(row: SupabaseReviewRow, likedIds: Set<string>): Revie
   };
 }
 
+const REVIEW_SELECT =
+  'id, user_id, game_id, title, body, rating, contains_spoilers, platform_played, likes_count, created_at, updated_at, profiles(username, display_name, is_critic), games(slug, title, artwork(url, kind))';
+
+async function resolveGameId(
+  gameSlug: string,
+  gameTitle: string
+): Promise<{ id: string } | { error: string }> {
+  const admin = createSupabaseAdminClient();
+
+  if (!admin) {
+    return {
+      error:
+        'The server database admin client is unavailable. Check SUPABASE_SERVICE_ROLE_KEY in your server environment.',
+    };
+  }
+
+  const { data: existing, error: lookupError } = await admin
+    .from('games')
+    .select('id')
+    .eq('slug', gameSlug)
+    .maybeSingle();
+
+  if (lookupError) {
+    return { error: lookupError.message };
+  }
+
+  if (existing?.id) {
+    return { id: existing.id };
+  }
+
+  const { data: created, error: insertError } = await admin
+    .from('games')
+    .insert({
+      slug: gameSlug,
+      title: gameTitle,
+    })
+    .select('id')
+    .single();
+
+  if (insertError || !created) {
+    // Handle a possible simultaneous insert by another request.
+    const { data: retry } = await admin
+      .from('games')
+      .select('id')
+      .eq('slug', gameSlug)
+      .maybeSingle();
+
+    if (retry?.id) {
+      return { id: retry.id };
+    }
+
+    return {
+      error: insertError?.message || 'Unable to create the game record.',
+    };
+  }
+
+  return { id: created.id };
+}
+
 export async function listPublicReviews(options: {
   gameSlug?: string | null;
   userId?: string | null;
@@ -62,55 +141,79 @@ export async function listPublicReviews(options: {
 }): Promise<ReviewEntry[]> {
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
-    if (supabase) {
-      let query = supabase
-        .from('reviews')
-        .select(
-          'id, user_id, game_slug, game_title, game_cover, title, body, rating, contains_spoilers, platform_played, likes_count, moderation_status, created_at, updated_at, profiles(username, display_name, is_critic)'
-        )
-        .eq('moderation_status', 'published')
-        .order('created_at', { ascending: false });
 
-      if (options.gameSlug) {
-        query = query.eq('game_slug', options.gameSlug);
-      }
-      if (options.userId) {
-        query = query.eq('user_id', options.userId);
-      }
+    if (!supabase) return [];
 
-      const { data: rows, error } = await query;
-      if (!error && rows) {
-        const likedIds = new Set<string>();
-        if (options.viewerUserId && rows.length > 0) {
-          const { data: likes } = await supabase
-            .from('review_likes')
-            .select('review_id')
-            .eq('user_id', options.viewerUserId)
-            .in(
-              'review_id',
-              rows.map((r) => r.id)
-            );
-          for (const l of likes || []) {
-            likedIds.add(l.review_id);
-          }
-        }
-        return (rows as SupabaseReviewRow[]).map((r) => mapSupabaseReview(r, likedIds));
+    let gameId: string | null = null;
+
+    if (options.gameSlug) {
+      const { data: game, error } = await supabase
+        .from('games')
+        .select('id')
+        .eq('slug', options.gameSlug)
+        .maybeSingle();
+
+      if (error || !game) return [];
+      gameId = game.id;
+    }
+
+    let query = supabase
+      .from('reviews')
+      .select(REVIEW_SELECT)
+      .order('created_at', { ascending: false });
+
+    if (gameId) query = query.eq('game_id', gameId);
+    if (options.userId) query = query.eq('user_id', options.userId);
+
+    const { data: rows, error } = await query;
+
+    if (error || !rows) {
+      console.error('Unable to load public reviews:', error?.message);
+      return [];
+    }
+
+    const likedIds = new Set<string>();
+
+    if (options.viewerUserId && rows.length > 0) {
+      const { data: likes } = await supabase
+        .from('review_likes')
+        .select('review_id')
+        .eq('user_id', options.viewerUserId)
+        .in(
+          'review_id',
+          rows.map((row) => row.id)
+        );
+
+      for (const like of likes || []) {
+        likedIds.add(like.review_id);
       }
     }
+
+    return (rows as unknown as SupabaseReviewRow[]).map((row) =>
+      mapSupabaseReview(row, likedIds)
+    );
   }
 
-  // Local Dev Mode fallback
   const store = await readStore();
+
   const likedIds = new Set(
     store.reviewLikes
-      .filter((l) => l.userId === options.viewerUserId)
-      .map((l) => l.reviewId)
+      .filter((like) => like.userId === options.viewerUserId)
+      .map((like) => like.reviewId)
   );
+
   return store.reviews
-    .filter((r) => (!options.gameSlug ? true : r.gameSlug === options.gameSlug))
-    .filter((r) => (!options.userId ? true : r.userId === options.userId))
+    .filter((review) =>
+      options.gameSlug ? review.gameSlug === options.gameSlug : true
+    )
+    .filter((review) =>
+      options.userId ? review.userId === options.userId : true
+    )
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .map((r) => ({ ...r, likedByMe: likedIds.has(r.id) }));
+    .map((review) => ({
+      ...review,
+      likedByMe: likedIds.has(review.id),
+    }));
 }
 
 export async function upsertUserReview(input: {
@@ -129,76 +232,94 @@ export async function upsertUserReview(input: {
       ? Math.round(input.rating * 2) / 2
       : null;
 
+  if (!input.body.trim()) {
+    return { error: 'Review text cannot be empty.', status: 400 };
+  }
+
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
+
     if (!supabase) {
       return { error: 'Supabase client unavailable.', status: 500 };
     }
 
-    // Also resolve optional game_id if the game row exists in public.games
-    const { data: gameRow } = await supabase
-      .from('games')
-      .select('id')
-      .eq('slug', input.gameSlug)
-      .maybeSingle();
+    const gameResult = await resolveGameId(
+      input.gameSlug,
+      input.gameTitle
+    );
+
+    if ('error' in gameResult) {
+      return { error: gameResult.error, status: 500 };
+    }
 
     if (roundedRating !== null) {
-      const { error: ratingErr } = await supabase.from('ratings').upsert(
-        {
-          user_id: input.user.id,
-          game_id: gameRow?.id ?? null,
-          game_slug: input.gameSlug,
-          score: roundedRating,
-        },
-        { onConflict: 'user_id,game_slug' }
-      );
-      if (ratingErr) {
-        return { error: ratingErr.message, status: 400 };
+      const { error: ratingError } = await supabase
+        .from('ratings')
+        .upsert(
+          {
+            user_id: input.user.id,
+            game_id: gameResult.id,
+            score: roundedRating,
+          },
+          { onConflict: 'user_id,game_id' }
+        );
+
+      if (ratingError) {
+        return { error: ratingError.message, status: 400 };
       }
     }
 
-    const { data: upserted, error: revErr } = await supabase
+    const { data, error } = await supabase
       .from('reviews')
       .upsert(
         {
           user_id: input.user.id,
-          game_id: gameRow?.id ?? null,
-          game_slug: input.gameSlug,
-          game_title: input.gameTitle,
-          game_cover: input.gameCover,
-          title: input.title.trim(),
+          game_id: gameResult.id,
+          title: input.title.trim() || null,
           body: input.body.trim(),
           rating: roundedRating,
           contains_spoilers: Boolean(input.containsSpoilers),
           platform_played: input.platformPlayed || 'PC',
-          moderation_status: 'published',
         },
-        { onConflict: 'user_id,game_slug' }
+        { onConflict: 'user_id,game_id' }
       )
-      .select(
-        'id, user_id, game_slug, game_title, game_cover, title, body, rating, contains_spoilers, platform_played, likes_count, moderation_status, created_at, updated_at, profiles(username, display_name, is_critic)'
-      )
+      .select(REVIEW_SELECT)
       .single();
 
-    if (revErr || !upserted) {
-      return { error: revErr?.message || 'Unable to publish review.', status: 400 };
+    if (error || !data) {
+      return {
+        error: error?.message || 'Unable to publish review.',
+        status: 400,
+      };
     }
 
-    return { review: mapSupabaseReview(upserted as SupabaseReviewRow, new Set()) };
+    return {
+      review: mapSupabaseReview(
+        data as unknown as SupabaseReviewRow,
+        new Set()
+      ),
+    };
   }
 
   const review = await mutateStore((store) => {
     const now = new Date().toISOString();
+
     const existing = store.reviews.find(
-      (r) => r.userId === input.user.id && r.gameSlug === input.gameSlug
+      (item) =>
+        item.userId === input.user.id &&
+        item.gameSlug === input.gameSlug
     );
+
     if (roundedRating !== null) {
-      const rat = store.ratings.find(
-        (r) => r.userId === input.user.id && r.gameSlug === input.gameSlug
+      const existingRating = store.ratings.find(
+        (item) =>
+          item.userId === input.user.id &&
+          item.gameSlug === input.gameSlug
       );
-      if (rat) {
-        rat.score = roundedRating;
-        rat.updatedAt = now;
+
+      if (existingRating) {
+        existingRating.score = roundedRating;
+        existingRating.updatedAt = now;
       } else {
         store.ratings.push({
           id: `rat-${crypto.randomUUID()}`,
@@ -216,7 +337,8 @@ export async function upsertUserReview(input: {
       existing.body = input.body.trim();
       existing.rating = roundedRating ?? existing.rating;
       existing.containsSpoilers = Boolean(input.containsSpoilers);
-      existing.platformPlayed = input.platformPlayed ?? existing.platformPlayed;
+      existing.platformPlayed =
+        input.platformPlayed ?? existing.platformPlayed;
       existing.updatedAt = now;
       return existing;
     }
@@ -239,6 +361,7 @@ export async function upsertUserReview(input: {
       createdAt: now,
       updatedAt: now,
     };
+
     store.reviews.unshift(created);
     return created;
   });
@@ -256,53 +379,99 @@ export async function updateUserReview(input: {
 }): Promise<{ review: ReviewEntry } | { error: string; status: number }> {
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
-    if (!supabase) return { error: 'Supabase client unavailable.', status: 500 };
 
-    const { data: existing } = await supabase
+    if (!supabase) {
+      return { error: 'Supabase client unavailable.', status: 500 };
+    }
+
+    const { data: existing, error: lookupError } = await supabase
       .from('reviews')
       .select('id, user_id')
       .eq('id', input.reviewId)
       .maybeSingle();
 
-    if (!existing) return { error: 'Review not found.', status: 404 };
-    if (existing.user_id !== input.user.id && input.user.role !== 'admin') {
-      return { error: 'Not authorized to edit this review.', status: 403 };
+    if (lookupError || !existing) {
+      return { error: 'Review not found.', status: 404 };
+    }
+
+    if (
+      existing.user_id !== input.user.id &&
+      input.user.role !== 'admin'
+    ) {
+      return {
+        error: 'Not authorized to edit this review.',
+        status: 403,
+      };
     }
 
     const patch: Record<string, unknown> = {
-      title: input.title.trim(),
+      title: input.title.trim() || null,
       body: input.body.trim(),
     };
-    if (input.rating !== undefined) patch.rating = input.rating;
-    if (input.containsSpoilers !== undefined) patch.contains_spoilers = input.containsSpoilers;
 
-    const { data: updated, error } = await supabase
+    if (input.rating !== undefined) {
+      patch.rating =
+        input.rating === null
+          ? null
+          : Math.round(input.rating * 2) / 2;
+    }
+
+    if (input.containsSpoilers !== undefined) {
+      patch.contains_spoilers = input.containsSpoilers;
+    }
+
+    const { data, error } = await supabase
       .from('reviews')
       .update(patch)
       .eq('id', input.reviewId)
-      .select(
-        'id, user_id, game_slug, game_title, game_cover, title, body, rating, contains_spoilers, platform_played, likes_count, moderation_status, created_at, updated_at, profiles(username, display_name, is_critic)'
-      )
+      .select(REVIEW_SELECT)
       .single();
 
-    if (error || !updated) {
-      return { error: error?.message || 'Unable to update review.', status: 400 };
+    if (error || !data) {
+      return {
+        error: error?.message || 'Unable to update review.',
+        status: 400,
+      };
     }
-    return { review: mapSupabaseReview(updated as SupabaseReviewRow, new Set()) };
+
+    return {
+      review: mapSupabaseReview(
+        data as unknown as SupabaseReviewRow,
+        new Set()
+      ),
+    };
   }
 
   return mutateStore((store) => {
-    const rev = store.reviews.find((r) => r.id === input.reviewId);
-    if (!rev) return { error: 'Review not found.', status: 404 };
-    if (rev.userId !== input.user.id && input.user.role !== 'admin') {
-      return { error: 'Not authorized to edit this review.', status: 403 };
+    const review = store.reviews.find(
+      (item) => item.id === input.reviewId
+    );
+
+    if (!review) {
+      return { error: 'Review not found.', status: 404 };
     }
-    rev.title = input.title.trim();
-    rev.body = input.body.trim();
-    if (input.rating !== undefined) rev.rating = input.rating;
-    if (input.containsSpoilers !== undefined) rev.containsSpoilers = input.containsSpoilers;
-    rev.updatedAt = new Date().toISOString();
-    return { review: rev };
+
+    if (
+      review.userId !== input.user.id &&
+      input.user.role !== 'admin'
+    ) {
+      return {
+        error: 'Not authorized to edit this review.',
+        status: 403,
+      };
+    }
+
+    review.title = input.title.trim();
+    review.body = input.body.trim();
+
+    if (input.rating !== undefined) review.rating = input.rating;
+    if (input.containsSpoilers !== undefined) {
+      review.containsSpoilers = input.containsSpoilers;
+    }
+
+    review.updatedAt = new Date().toISOString();
+
+    return { review };
   });
 }
 
@@ -312,7 +481,10 @@ export async function deleteUserReview(input: {
 }): Promise<{ ok: true } | { error: string; status: number }> {
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
-    if (!supabase) return { error: 'Supabase client unavailable.', status: 500 };
+
+    if (!supabase) {
+      return { error: 'Supabase client unavailable.', status: 500 };
+    }
 
     const { data: existing } = await supabase
       .from('reviews')
@@ -320,24 +492,59 @@ export async function deleteUserReview(input: {
       .eq('id', input.reviewId)
       .maybeSingle();
 
-    if (!existing) return { error: 'Review not found.', status: 404 };
-    if (existing.user_id !== input.user.id && input.user.role !== 'admin') {
-      return { error: 'Not authorized to delete this review.', status: 403 };
+    if (!existing) {
+      return { error: 'Review not found.', status: 404 };
     }
 
-    const { error } = await supabase.from('reviews').delete().eq('id', input.reviewId);
-    if (error) return { error: error.message, status: 400 };
+    if (
+      existing.user_id !== input.user.id &&
+      input.user.role !== 'admin'
+    ) {
+      return {
+        error: 'Not authorized to delete this review.',
+        status: 403,
+      };
+    }
+
+    const { error } = await supabase
+      .from('reviews')
+      .delete()
+      .eq('id', input.reviewId);
+
+    if (error) {
+      return { error: error.message, status: 400 };
+    }
+
     return { ok: true };
   }
 
   return mutateStore((store) => {
-    const rev = store.reviews.find((r) => r.id === input.reviewId);
-    if (!rev) return { error: 'Review not found.', status: 404 };
-    if (rev.userId !== input.user.id && input.user.role !== 'admin') {
-      return { error: 'Not authorized to delete this review.', status: 403 };
+    const review = store.reviews.find(
+      (item) => item.id === input.reviewId
+    );
+
+    if (!review) {
+      return { error: 'Review not found.', status: 404 };
     }
-    store.reviews = store.reviews.filter((r) => r.id !== input.reviewId);
-    store.reviewLikes = store.reviewLikes.filter((l) => l.reviewId !== input.reviewId);
+
+    if (
+      review.userId !== input.user.id &&
+      input.user.role !== 'admin'
+    ) {
+      return {
+        error: 'Not authorized to delete this review.',
+        status: 403,
+      };
+    }
+
+    store.reviews = store.reviews.filter(
+      (item) => item.id !== input.reviewId
+    );
+
+    store.reviewLikes = store.reviewLikes.filter(
+      (like) => like.reviewId !== input.reviewId
+    );
+
     return { ok: true };
   });
 }
@@ -348,6 +555,7 @@ export async function toggleUserReviewLike(input: {
 }): Promise<{ liked: boolean; likesCount: number } | null> {
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
+
     if (!supabase) return null;
 
     const { data: existingLike } = await supabase
@@ -358,45 +566,71 @@ export async function toggleUserReviewLike(input: {
       .maybeSingle();
 
     let liked = false;
+
     if (existingLike) {
-      await supabase
+      const { error } = await supabase
         .from('review_likes')
         .delete()
         .eq('user_id', input.userId)
         .eq('review_id', input.reviewId);
+
+      if (error) return null;
     } else {
       const { error } = await supabase
         .from('review_likes')
-        .insert({ user_id: input.userId, review_id: input.reviewId });
+        .insert({
+          user_id: input.userId,
+          review_id: input.reviewId,
+        });
+
       if (error) return null;
       liked = true;
     }
 
-    const { data: updated } = await supabase
-      .from('reviews')
-      .select('likes_count')
-      .eq('id', input.reviewId)
-      .maybeSingle();
+    const { count, error: countError } = await supabase
+      .from('review_likes')
+      .select('*', { count: 'exact', head: true })
+      .eq('review_id', input.reviewId);
 
-    return { liked, likesCount: Number(updated?.likes_count ?? 0) };
+    if (countError) return null;
+
+    return {
+      liked,
+      likesCount: count ?? 0,
+    };
   }
 
   return mutateStore((store) => {
-    const review = store.reviews.find((r) => r.id === input.reviewId);
-    if (!review) return null;
-    const idx = store.reviewLikes.findIndex(
-      (l) => l.userId === input.userId && l.reviewId === input.reviewId
+    const review = store.reviews.find(
+      (item) => item.id === input.reviewId
     );
+
+    if (!review) return null;
+
+    const index = store.reviewLikes.findIndex(
+      (like) =>
+        like.userId === input.userId &&
+        like.reviewId === input.reviewId
+    );
+
     let liked = false;
-    if (idx >= 0) {
-      store.reviewLikes.splice(idx, 1);
+
+    if (index >= 0) {
+      store.reviewLikes.splice(index, 1);
       review.likesCount = Math.max(0, review.likesCount - 1);
     } else {
-      store.reviewLikes.push({ userId: input.userId, reviewId: input.reviewId });
+      store.reviewLikes.push({
+        userId: input.userId,
+        reviewId: input.reviewId,
+      });
       review.likesCount += 1;
       liked = true;
     }
-    return { liked, likesCount: review.likesCount };
+
+    return {
+      liked,
+      likesCount: review.likesCount,
+    };
   });
 }
 
@@ -404,10 +638,15 @@ export async function submitReviewReport(input: {
   userId: string;
   reviewId: string;
   reason: string;
-}): Promise<{ report: ReviewReport } | { error: string; status: number }> {
+}): Promise<
+  { report: ReviewReport } | { error: string; status: number }
+> {
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
-    if (!supabase) return { error: 'Supabase client unavailable.', status: 500 };
+
+    if (!supabase) {
+      return { error: 'Supabase client unavailable.', status: 500 };
+    }
 
     const { data, error } = await supabase
       .from('review_reports')
@@ -424,8 +663,12 @@ export async function submitReviewReport(input: {
       .single();
 
     if (error || !data) {
-      return { error: error?.message || 'Unable to submit report.', status: 400 };
+      return {
+        error: error?.message || 'Unable to submit report.',
+        status: 400,
+      };
     }
+
     return {
       report: {
         id: data.id,
@@ -440,9 +683,13 @@ export async function submitReviewReport(input: {
 
   const report = await mutateStore((store) => {
     const existing = store.reviewReports.find(
-      (r) => r.reviewId === input.reviewId && r.reporterUserId === input.userId
+      (item) =>
+        item.reviewId === input.reviewId &&
+        item.reporterUserId === input.userId
     );
+
     if (existing) return existing;
+
     const created: ReviewReport = {
       id: `rep-${crypto.randomUUID()}`,
       reviewId: input.reviewId,
@@ -451,9 +698,11 @@ export async function submitReviewReport(input: {
       status: 'open',
       createdAt: new Date().toISOString(),
     };
+
     store.reviewReports.unshift(created);
     return created;
   });
+
   return { report };
 }
 
@@ -463,51 +712,64 @@ export async function upsertUserRating(input: {
   score: number;
 }) {
   const rounded = Math.round(input.score * 2) / 2;
+
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
+
     if (!supabase) return null;
-    const { data: gameRow } = await supabase
+
+    const admin = createSupabaseAdminClient();
+
+    if (!admin) return null;
+
+    const { data: game } = await admin
       .from('games')
       .select('id')
       .eq('slug', input.gameSlug)
       .maybeSingle();
 
-    const { data } = await supabase
+    if (!game) return null;
+
+    const { data, error } = await supabase
       .from('ratings')
       .upsert(
         {
           user_id: input.userId,
-          game_id: gameRow?.id ?? null,
-          game_slug: input.gameSlug,
+          game_id: game.id,
           score: rounded,
         },
-        { onConflict: 'user_id,game_slug' }
+        { onConflict: 'user_id,game_id' }
       )
       .select('*')
       .single();
 
-    return data
-      ? {
-          id: data.id,
-          userId: data.user_id,
-          gameSlug: data.game_slug,
-          score: Number(data.score),
-          createdAt: data.created_at,
-          updatedAt: data.updated_at,
-        }
-      : null;
+    if (error || !data) return null;
+
+    return {
+      id: data.id,
+      userId: data.user_id,
+      gameSlug: input.gameSlug,
+      score: Number(data.score),
+      createdAt: data.created_at,
+      updatedAt: data.updated_at,
+    };
   }
 
   return mutateStore((store) => {
     const now = new Date().toISOString();
+
     const existing = store.ratings.find(
-      (r) => r.userId === input.userId && r.gameSlug === input.gameSlug
+      (item) =>
+        item.userId === input.userId &&
+        item.gameSlug === input.gameSlug
     );
+
     if (existing) {
       existing.score = rounded;
       existing.updatedAt = now;
       return existing;
     }
+
     const created = {
       id: `rat-${crypto.randomUUID()}`,
       userId: input.userId,
@@ -516,69 +778,128 @@ export async function upsertUserRating(input: {
       createdAt: now,
       updatedAt: now,
     };
+
     store.ratings.push(created);
     return created;
   });
 }
 
-export async function deleteUserRating(input: { userId: string; gameSlug: string }) {
+export async function deleteUserRating(input: {
+  userId: string;
+  gameSlug: string;
+}) {
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
-    if (!supabase) return;
+    const admin = createSupabaseAdminClient();
+
+    if (!supabase || !admin) return;
+
+    const { data: game } = await admin
+      .from('games')
+      .select('id')
+      .eq('slug', input.gameSlug)
+      .maybeSingle();
+
+    if (!game) return;
+
     await supabase
       .from('ratings')
       .delete()
       .eq('user_id', input.userId)
-      .eq('game_slug', input.gameSlug);
+      .eq('game_id', game.id);
+
     return;
   }
 
   await mutateStore((store) => {
     store.ratings = store.ratings.filter(
-      (r) => !(r.userId === input.userId && r.gameSlug === input.gameSlug)
+      (item) =>
+        !(
+          item.userId === input.userId &&
+          item.gameSlug === input.gameSlug
+        )
     );
   });
 }
 
-export async function getUserRatingForGame(userId: string, gameSlug: string): Promise<number | null> {
+export async function getUserRatingForGame(
+  userId: string,
+  gameSlug: string
+): Promise<number | null> {
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
-    if (supabase) {
-      const { data } = await supabase
-        .from('ratings')
-        .select('score')
-        .eq('user_id', userId)
-        .eq('game_slug', gameSlug)
+    const admin = createSupabaseAdminClient();
+
+    if (supabase && admin) {
+      const { data: game } = await admin
+        .from('games')
+        .select('id')
+        .eq('slug', gameSlug)
         .maybeSingle();
-      if (data) return Number(data.score);
+
+      if (game) {
+        const { data, error } = await supabase
+          .from('ratings')
+          .select('score')
+          .eq('user_id', userId)
+          .eq('game_id', game.id)
+          .maybeSingle();
+
+        if (!error && data) return Number(data.score);
+      }
     }
+
+    return null;
   }
+
   const store = await readStore();
-  return store.ratings.find((r) => r.userId === userId && r.gameSlug === gameSlug)?.score ?? null;
+
+  return (
+    store.ratings.find(
+      (item) => item.userId === userId && item.gameSlug === gameSlug
+    )?.score ?? null
+  );
 }
 
-export async function getAllRatingsBySlug(): Promise<Map<string, number[]>> {
+export async function getAllRatingsBySlug(): Promise<
+  Map<string, number[]>
+> {
   const map = new Map<string, number[]>();
+
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
+
     if (supabase) {
-      const { data, error } = await supabase.from('ratings').select('game_slug, score');
+      const { data, error } = await supabase
+        .from('ratings')
+        .select('score, games(slug)');
+
       if (!error && data) {
-        for (const r of data) {
-          if (!r.game_slug) continue;
-          const list = map.get(r.game_slug) || [];
-          list.push(Number(r.score));
-          map.set(r.game_slug, list);
+        for (const row of data) {
+          const game = first(row.games as { slug?: string | null } | { slug?: string | null }[] | null);
+          const slug = game?.slug;
+
+          if (!slug) continue;
+
+          const scores = map.get(slug) || [];
+          scores.push(Number(row.score));
+          map.set(slug, scores);
         }
+
         return map;
       }
     }
+
+    return map;
   }
+
   const store = await readStore();
-  for (const r of store.ratings) {
-    const list = map.get(r.gameSlug) || [];
-    list.push(r.score);
-    map.set(r.gameSlug, list);
+
+  for (const rating of store.ratings) {
+    const scores = map.get(rating.gameSlug) || [];
+    scores.push(rating.score);
+    map.set(rating.gameSlug, scores);
   }
+
   return map;
 }
