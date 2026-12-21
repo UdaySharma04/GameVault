@@ -1,9 +1,8 @@
-import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth';
 import { getGameBySlug } from '@/lib/db/catalog';
-import { mutateStore, readStore } from '@/lib/db/store';
+import { listPublicReviews, upsertUserReview } from '@/lib/db/reviews';
 
 const reviewSchema = z.object({
   gameSlug: z.string().min(1),
@@ -17,14 +16,11 @@ const reviewSchema = z.object({
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const gameSlug = searchParams.get('gameSlug');
-  const [store, user] = await Promise.all([readStore(), getCurrentUser()]);
-  const likedIds = new Set(
-    store.reviewLikes.filter((l) => l.userId === user?.id).map((l) => l.reviewId)
-  );
-  const reviews = store.reviews
-    .filter((r) => (!gameSlug ? true : r.gameSlug === gameSlug))
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .map((r) => ({ ...r, likedByMe: likedIds.has(r.id) }));
+  const user = await getCurrentUser();
+  const reviews = await listPublicReviews({
+    gameSlug,
+    viewerUserId: user?.id ?? null,
+  });
   return NextResponse.json({ reviews });
 }
 
@@ -37,67 +33,28 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = reviewSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: parsed.error.issues[0]?.message || 'Invalid review.' }, { status: 400 });
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || 'Invalid review.' },
+        { status: 400 }
+      );
     }
     const game = await getGameBySlug(parsed.data.gameSlug);
-    const review = await mutateStore((store) => {
-      const now = new Date().toISOString();
-      const existing = store.reviews.find(
-        (r) => r.userId === user.id && r.gameSlug === parsed.data.gameSlug
-      );
-      if (parsed.data.rating) {
-        const rat = store.ratings.find(
-          (r) => r.userId === user.id && r.gameSlug === parsed.data.gameSlug
-        );
-        const rounded = Math.round(parsed.data.rating * 2) / 2;
-        if (rat) {
-          rat.score = rounded;
-          rat.updatedAt = now;
-        } else {
-          store.ratings.push({
-            id: `rat-${crypto.randomUUID()}`,
-            userId: user.id,
-            gameSlug: parsed.data.gameSlug,
-            score: rounded,
-            createdAt: now,
-            updatedAt: now,
-          });
-        }
-      }
-
-      if (existing) {
-        existing.title = parsed.data.title.trim();
-        existing.body = parsed.data.body.trim();
-        existing.rating = parsed.data.rating ?? existing.rating;
-        existing.containsSpoilers = Boolean(parsed.data.containsSpoilers);
-        existing.platformPlayed = parsed.data.platformPlayed ?? existing.platformPlayed;
-        existing.updatedAt = now;
-        return existing;
-      }
-
-      const created = {
-        id: `rev-${crypto.randomUUID()}`,
-        userId: user.id,
-        username: user.username,
-        displayName: user.displayName,
-        isCritic: user.isCritic,
-        gameSlug: parsed.data.gameSlug,
-        gameTitle: game?.title || parsed.data.gameSlug,
-        gameCover: game?.artwork.cover || '',
-        title: parsed.data.title.trim(),
-        body: parsed.data.body.trim(),
-        rating: parsed.data.rating ?? null,
-        containsSpoilers: Boolean(parsed.data.containsSpoilers),
-        platformPlayed: parsed.data.platformPlayed || 'PC',
-        likesCount: 0,
-        createdAt: now,
-        updatedAt: now,
-      };
-      store.reviews.unshift(created);
-      return created;
+    const result = await upsertUserReview({
+      user,
+      gameSlug: parsed.data.gameSlug,
+      gameTitle: game?.title || parsed.data.gameSlug,
+      gameCover: game?.artwork.cover || '',
+      title: parsed.data.title,
+      body: parsed.data.body,
+      rating: parsed.data.rating,
+      containsSpoilers: parsed.data.containsSpoilers,
+      platformPlayed: parsed.data.platformPlayed,
     });
 
-    return NextResponse.json({ review }, { status: 201 });
+    if ('error' in result) {
+      return NextResponse.json({ error: result.error }, { status: result.status });
+    }
+    return NextResponse.json({ review: result.review }, { status: 201 });
   } catch {
     return NextResponse.json({ error: 'Unable to publish review.' }, { status: 500 });
   }

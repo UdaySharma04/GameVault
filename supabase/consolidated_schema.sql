@@ -268,29 +268,36 @@ create index if not exists idx_library_user_status on user_library(user_id, stat
 create table if not exists ratings (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references profiles(id) on delete cascade,
-  game_id uuid not null references games(id) on delete cascade,
+  game_id uuid references games(id) on delete cascade,
+  game_slug text not null,
   score numeric(2,1) not null check (score >= 0.5 and score <= 5.0),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  unique (user_id, game_id)
+  unique (user_id, game_slug)
 );
 create index if not exists idx_ratings_game on ratings(game_id);
+create index if not exists idx_ratings_game_slug on ratings(game_slug);
 
 create table if not exists reviews (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references profiles(id) on delete cascade,
-  game_id uuid not null references games(id) on delete cascade,
+  game_id uuid references games(id) on delete cascade,
+  game_slug text not null,
+  game_title text,
+  game_cover text,
   title text,
   body text not null,
   rating numeric(2,1) check (rating >= 0.5 and rating <= 5.0),
   contains_spoilers boolean not null default false,
   platform_played text,
   likes_count int not null default 0,
+  moderation_status text not null default 'published' check (moderation_status in ('published', 'hidden', 'removed')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  unique (user_id, game_id)
+  unique (user_id, game_slug)
 );
 create index if not exists idx_reviews_game on reviews(game_id, created_at desc);
+create index if not exists idx_reviews_game_slug_pub on reviews(game_slug, created_at desc) where moderation_status = 'published';
 
 create table if not exists review_likes (
   user_id uuid not null references profiles(id) on delete cascade,
@@ -559,6 +566,24 @@ create trigger trg_ratings_updated_at before update on ratings for each row exec
 drop trigger if exists trg_ratings_refresh on ratings;
 create trigger trg_ratings_refresh after insert or update or delete on ratings for each row execute function refresh_game_community_rating();
 
+create or replace function refresh_review_likes_count()
+returns trigger as $$
+declare
+  target_review_id uuid;
+begin
+  target_review_id := coalesce(new.review_id, old.review_id);
+  update public.reviews
+  set likes_count = (
+    select count(*) from public.review_likes where review_id = target_review_id
+  )
+  where id = target_review_id;
+  return coalesce(new, old);
+end;
+$$ language plpgsql security definer set search_path = public;
+
+drop trigger if exists trg_review_likes_refresh on review_likes;
+create trigger trg_review_likes_refresh after insert or delete on review_likes for each row execute function refresh_review_likes_count();
+
 drop trigger if exists trg_reviews_updated_at on reviews;
 create trigger trg_reviews_updated_at before update on reviews for each row execute function handle_updated_at();
 
@@ -698,12 +723,29 @@ create policy "Users manage own ratings" on ratings for all
   with check (auth.uid() = user_id);
 
 drop policy if exists "Reviews publicly readable" on reviews;
-create policy "Reviews publicly readable" on reviews for select using (true);
+drop policy if exists "Published reviews publicly readable" on reviews;
+create policy "Published reviews publicly readable" on reviews for select using (
+  moderation_status = 'published'
+  or auth.uid() = user_id
+  or exists (select 1 from profiles p where p.id = auth.uid() and p.role = 'admin')
+);
 
 drop policy if exists "Users manage own reviews" on reviews;
-create policy "Users manage own reviews" on reviews for all
+drop policy if exists "Users insert own reviews" on reviews;
+create policy "Users insert own reviews" on reviews for insert with check (
+  auth.uid() = user_id and moderation_status = 'published'
+);
+
+drop policy if exists "Users update own reviews" on reviews;
+create policy "Users update own reviews" on reviews for update
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
+
+drop policy if exists "Users delete own reviews" on reviews;
+create policy "Users delete own reviews" on reviews for delete using (
+  auth.uid() = user_id
+  or exists (select 1 from profiles p where p.id = auth.uid() and p.role = 'admin')
+);
 
 drop policy if exists "Review likes publicly readable" on review_likes;
 create policy "Review likes publicly readable" on review_likes for select using (true);

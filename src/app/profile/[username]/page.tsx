@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { getCurrentUser, getUserByUsername } from '@/lib/auth';
 import { getAllGames } from '@/lib/db/catalog';
+import { listPublicReviews } from '@/lib/db/reviews';
 import { readStore } from '@/lib/db/store';
 import { GameImage } from '@/components/game-image';
 import { StarRating } from '@/components/star-rating';
@@ -24,16 +25,20 @@ export default async function ProfilePage({
   params: Promise<{ username: string }>;
 }) {
   const { username } = await params;
-  const [profile, viewer, store, games] = await Promise.all([
+  const [profile, viewer] = await Promise.all([
     getUserByUsername(username),
     getCurrentUser(),
-    readStore(),
-    getAllGames(),
   ]);
 
   if (!profile) notFound();
   const isOwner = viewer?.id === profile.id;
   const isPrivate = profile.profileVisibility === 'private' && !isOwner;
+
+  const [store, games, reviews] = await Promise.all([
+    readStore(),
+    getAllGames(),
+    listPublicReviews({ userId: profile.id, viewerUserId: viewer?.id ?? null }),
+  ]);
 
   const gameMap = new Map(games.map((g) => [g.slug, g]));
   const libEntries = store.library.filter((l) => l.userId === profile.id);
@@ -42,9 +47,6 @@ export default async function ProfilePage({
   const avgRating = ratings.length
     ? (ratings.reduce((sum, r) => sum + r.score, 0) / ratings.length).toFixed(1)
     : '—';
-  const reviews = store.reviews
-    .filter((r) => r.userId === profile.id)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const collections = store.collections.filter(
     (c) => c.userId === profile.id && (c.isPublic || isOwner)
   );

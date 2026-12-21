@@ -1,8 +1,7 @@
-import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth';
-import { mutateStore } from '@/lib/db/store';
+import { submitReviewReport } from '@/lib/db/reviews';
 
 const reportSchema = z.object({
   reason: z.string().min(4, 'Please describe why you are reporting this review.').max(500),
@@ -18,25 +17,20 @@ export async function POST(
   const body = await request.json();
   const parsed = reportSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.issues[0]?.message || 'Invalid report.' }, { status: 400 });
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message || 'Invalid report.' },
+      { status: 400 }
+    );
   }
 
-  const report = await mutateStore((store) => {
-    const existing = store.reviewReports.find(
-      (r) => r.reviewId === id && r.reporterUserId === user.id
-    );
-    if (existing) return existing;
-    const created = {
-      id: `rep-${crypto.randomUUID()}`,
-      reviewId: id,
-      reporterUserId: user.id,
-      reason: parsed.data.reason.trim(),
-      status: 'open' as const,
-      createdAt: new Date().toISOString(),
-    };
-    store.reviewReports.unshift(created);
-    return created;
+  const result = await submitReviewReport({
+    userId: user.id,
+    reviewId: id,
+    reason: parsed.data.reason,
   });
 
-  return NextResponse.json({ report }, { status: 201 });
+  if ('error' in result) {
+    return NextResponse.json({ error: result.error }, { status: result.status });
+  }
+  return NextResponse.json({ report: result.report }, { status: 201 });
 }

@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getCurrentUser } from '@/lib/auth';
 import { getGameBySlug, getRelatedGames, getReviewsForGame } from '@/lib/db/catalog';
+import { getUserRatingForGame } from '@/lib/db/reviews';
 import { incrementGameView, readStore } from '@/lib/db/store';
 import { fetchSteamAppNormalized } from '@/lib/providers/steam';
 import { GameDetailClient } from '@/components/game-detail-client';
@@ -44,18 +45,16 @@ export default async function GameDetailPage({
 
   incrementGameView(game.slug).catch(() => {});
 
-  const [user, related, reviews, store] = await Promise.all([
-    getCurrentUser(),
+  const user = await getCurrentUser();
+  const [related, reviews, store, initialUserRating] = await Promise.all([
     getRelatedGames(game, 10),
-    getReviewsForGame(game.slug),
+    getReviewsForGame(game.slug, user?.id),
     readStore(),
+    user ? getUserRatingForGame(user.id, game.slug) : Promise.resolve(null),
   ]);
 
   const initialLibraryEntry = user
     ? store.library.find((l) => l.userId === user.id && l.gameSlug === game.slug) || null
-    : null;
-  const initialUserRating = user
-    ? store.ratings.find((r) => r.userId === user.id && r.gameSlug === game.slug)?.score ?? null
     : null;
   const initialCollections = user
     ? store.collections.filter((c) => c.userId === user.id)

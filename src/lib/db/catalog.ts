@@ -7,6 +7,7 @@ import {
   GAME_RELATIONSHIPS_BY_APP_ID,
 } from '@/lib/db/franchises';
 import { readStore } from '@/lib/db/store';
+import { getAllRatingsBySlug, listPublicReviews } from '@/lib/db/reviews';
 import type {
   CollectionEntry,
   DiscoverQuery,
@@ -251,21 +252,17 @@ const BASE_GAMES = buildBaseGames();
 
 export async function getAllGames(): Promise<NormalizedGame[]> {
   try {
-    const store = await readStore();
-    if (!store.ratings.length) return BASE_GAMES;
-    const ratingsBySlug = new Map<string, number[]>();
-    for (const r of store.ratings) {
-      const list = ratingsBySlug.get(r.gameSlug) || [];
-      list.push(r.score);
-      ratingsBySlug.set(r.gameSlug, list);
-    }
+    const [store, ratingsBySlug] = await Promise.all([readStore(), getAllRatingsBySlug()]);
+    if (!ratingsBySlug.size && !Object.keys(store.featuredOverrides).length) return BASE_GAMES;
     return BASE_GAMES.map((g) => {
       const userScores = ratingsBySlug.get(g.slug);
       const isFeatured =
         g.slug in store.featuredOverrides ? store.featuredOverrides[g.slug] : g.isFeatured;
       if (!userScores?.length) return isFeatured === g.isFeatured ? g : { ...g, isFeatured };
-      // Blend live local user ratings gently into community score so user actions reflect immediately
-      const weightedSum = g.communityRating * Math.min(g.communityRatingCount, 20) + userScores.reduce((a, b) => a + b, 0) * 2;
+      // Blend live user ratings gently into community score so user actions reflect immediately
+      const weightedSum =
+        g.communityRating * Math.min(g.communityRatingCount, 20) +
+        userScores.reduce((a, b) => a + b, 0) * 2;
       const weightedCount = Math.min(g.communityRatingCount, 20) + userScores.length * 2;
       return {
         ...g,
@@ -617,27 +614,25 @@ export async function getCommunitySnapshot(currentUserId?: string): Promise<{
   reviews: ReviewEntry[];
   collections: CollectionEntry[];
 }> {
-  const [store, games] = await Promise.all([readStore(), getAllGames()]);
+  const [store, games, rawReviews] = await Promise.all([
+    readStore(),
+    getAllGames(),
+    listPublicReviews({ viewerUserId: currentUserId ?? null }),
+  ]);
   const gameMap = new Map(games.map((g) => [g.slug, g]));
 
-  const likedReviews = new Set(
-    store.reviewLikes.filter((l) => l.userId === currentUserId).map((l) => l.reviewId)
-  );
   const likedCols = new Set(
     store.collectionLikes.filter((l) => l.userId === currentUserId).map((l) => l.collectionId)
   );
 
-  const reviews = [...store.reviews]
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .map((r) => {
-      const g = gameMap.get(r.gameSlug);
-      return {
-        ...r,
-        gameTitle: g?.title || r.gameTitle,
-        gameCover: g?.artwork.cover || r.gameCover,
-        likedByMe: likedReviews.has(r.id),
-      };
-    });
+  const reviews = rawReviews.map((r) => {
+    const g = gameMap.get(r.gameSlug);
+    return {
+      ...r,
+      gameTitle: g?.title || r.gameTitle,
+      gameCover: g?.artwork.cover || r.gameCover,
+    };
+  });
 
   const collections = store.collections
     .filter((c) => c.isPublic || c.userId === currentUserId)
@@ -660,12 +655,5 @@ export async function getCommunitySnapshot(currentUserId?: string): Promise<{
 }
 
 export async function getReviewsForGame(gameSlug: string, currentUserId?: string): Promise<ReviewEntry[]> {
-  const store = await readStore();
-  const liked = new Set(
-    store.reviewLikes.filter((l) => l.userId === currentUserId).map((l) => l.reviewId)
-  );
-  return store.reviews
-    .filter((r) => r.gameSlug === gameSlug)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .map((r) => ({ ...r, likedByMe: liked.has(r.id) }));
+  return listPublicReviews({ gameSlug, viewerUserId: currentUserId ?? null });
 }

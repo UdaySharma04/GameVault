@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Star,
@@ -62,6 +63,7 @@ export function GameDetailClient({
   initialUserRating,
   initialCollections,
 }: GameDetailClientProps) {
+  const router = useRouter();
   const { user, openAuthModal } = useAuth();
   const { toast } = useToast();
 
@@ -170,6 +172,7 @@ export function GameDetailClient({
     });
     if (res.ok) {
       toast(`Rated ${game.title} ${score.toFixed(1)} / 5.0.`, 'success');
+      router.refresh();
     }
   };
 
@@ -220,6 +223,7 @@ export function GameDetailClient({
       setReviewTitle('');
       setReviewBody('');
       toast('Review published to GameVault.', 'success');
+      router.refresh();
     } finally {
       setPublishingReview(false);
     }
@@ -231,6 +235,7 @@ export function GameDetailClient({
     if (res.ok) {
       setReviews((prev) => prev.filter((r) => r.id !== reviewId));
       toast('Review deleted.', 'info');
+      router.refresh();
     }
   };
 
