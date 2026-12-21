@@ -2,12 +2,19 @@ import { createClient } from '@supabase/supabase-js';
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 
+function getServerSupabaseConfig(): { url: string; key: string } | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = (
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY
+  )?.trim();
+  if (!url || !key || !url.startsWith('http')) return null;
+  return { url, key };
+}
+
 export function isSupabaseConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
-      process.env.NEXT_PUBLIC_SUPABASE_URL.startsWith('http')
-  );
+  return getServerSupabaseConfig() !== null;
 }
 
 export function isSupabaseAdminConfigured(): boolean {
@@ -37,12 +44,10 @@ export function createSupabaseAdminClient() {
 }
 
 export async function createSupabaseServerClient() {
-  if (!isSupabaseConfigured()) return null;
+  const cfg = getServerSupabaseConfig();
+  if (!cfg) return null;
   const cookieStore = await cookies();
-  return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
+  return createServerClient(cfg.url, cfg.key, {
       cookies: {
         getAll() {
           return cookieStore.getAll();

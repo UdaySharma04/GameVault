@@ -75,12 +75,16 @@ export function LoginClient() {
   };
 
   const handleGoogleLogin = async () => {
-    if (!supabaseReady) {
-      toast('Configure Supabase OAuth credentials in .env.local to enable Google Sign In.', 'info');
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) {
+      const msg =
+        'Supabase client is not configured in this environment. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.';
+      setError(msg);
+      toast(msg, 'error');
       return;
     }
+    setError(null);
     setOauthLoading(true);
-    const supabase = createSupabaseBrowserClient()!;
     const { error: oauthErr } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
@@ -89,6 +93,7 @@ export function LoginClient() {
     });
     if (oauthErr) {
       setError(oauthErr.message);
+      toast(oauthErr.message, 'error');
       setOauthLoading(false);
     }
   };
