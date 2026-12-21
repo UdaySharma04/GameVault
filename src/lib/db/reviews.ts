@@ -76,7 +76,7 @@ function mapSupabaseReview(
 }
 
 const REVIEW_SELECT =
-  'id, user_id, game_id, title, body, rating, contains_spoilers, platform_played, likes_count, created_at, updated_at, profiles(username, display_name, is_critic), games(slug, title, artwork(url, kind))';
+  'id, user_id, game_id, title, body, rating, contains_spoilers, platform_played, likes_count, created_at, updated_at, profiles!reviews_user_id_fkey(username, display_name, is_critic) , games(slug, title, artwork(url, kind))';
 
 async function resolveGameId(
   gameSlug: string,
