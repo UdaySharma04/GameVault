@@ -156,6 +156,8 @@ export async function computeAndSaveTrending(triggeredBy = 'auto'): Promise<Tren
   return snapshot;
 }
 
+let activeTrendingPromise: Promise<TrendingSnapshot> | null = null;
+
 export async function getWeeklyTrending(limit = 12): Promise<{
   periodLabel: string;
   generatedAt: string;
@@ -166,7 +168,12 @@ export async function getWeeklyTrending(limit = 12): Promise<{
 
   let snapshot = store.trendingSnapshots[0] || null;
   if (!snapshot) {
-    snapshot = await computeAndSaveTrending('initial_bootstrap');
+    if (!activeTrendingPromise) {
+      activeTrendingPromise = computeAndSaveTrending('initial_bootstrap').finally(() => {
+        activeTrendingPromise = null;
+      });
+    }
+    snapshot = await activeTrendingPromise;
   }
 
   const items: EnrichedTrendingItem[] = snapshot.entries

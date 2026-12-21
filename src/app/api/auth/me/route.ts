@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
 import { getAuthMode, getCurrentUser } from '@/lib/auth';
-import { readStore } from '@/lib/db/store';
+import { getStorageBackend, readStore } from '@/lib/db/store';
 
 export async function GET() {
   const user = await getCurrentUser();
+  const storage = getStorageBackend();
   if (!user) {
-    return NextResponse.json({ user: null, mode: getAuthMode() });
+    return NextResponse.json({ user: null, mode: getAuthMode(), storage });
   }
   const store = await readStore();
   const library = store.library.filter((l) => l.userId === user.id);
@@ -14,6 +15,7 @@ export async function GET() {
   return NextResponse.json({
     user,
     mode: getAuthMode(),
+    storage,
     summary: {
       libraryCount: library.length,
       ratingsCount: ratings.length,

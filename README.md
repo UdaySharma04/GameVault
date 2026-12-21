@@ -44,9 +44,10 @@ The script skips already-cached games and deduplicates by `steamAppId`. Pass `--
 ## Supabase PostgreSQL & Google OAuth Setup
 
 1. Copy `.env.example` to `.env.local` and add your Supabase credentials.
-2. Run both SQL migrations in your Supabase SQL Editor in order:
+2. Run all three SQL migrations in your Supabase SQL Editor in order:
    - `supabase/migrations/001_initial_schema.sql`
    - `supabase/migrations/002_gamevault_full_schema.sql`
+   - `supabase/migrations/003_serverless_state.sql`
 3. In **Supabase → Authentication → Providers**:
    - Enable **Email** (with email confirmation enabled).
    - Enable **Google**, add your OAuth Client ID & Secret, and set the redirect URL to `https://your-domain.com/auth/callback` (and `http://localhost:3000/auth/callback` for local dev).

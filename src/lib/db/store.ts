@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { createSupabaseAdminClient, isSupabaseAdminConfigured } from '@/lib/db/supabase';
 import type {
   CollectionEntry,
   LibraryEntry,
@@ -41,6 +42,9 @@ export interface LocalStoreData {
   featuredOverrides: Record<string, boolean>;
 }
 
+export type StorageBackend = 'supabase' | 'local-disk' | 'memory';
+
+const SUPABASE_STATE_KEY = 'gamevault_store_v1';
 const DATA_DIR = path.resolve(
   /*turbopackIgnore: true*/ process.cwd(),
   process.env.GAMEVAULT_DATA_DIR || process.env.LUDEX_DATA_DIR || '.gamevault-data'
@@ -48,6 +52,34 @@ const DATA_DIR = path.resolve(
 const STORE_PATH = path.join(DATA_DIR, 'store.json');
 
 export const SESSION_COOKIE_NAME = 'gamevault_session';
+
+const globalForStore = globalThis as typeof globalThis & {
+  __gamevaultSeedUsers?: StoredUser[];
+  __gamevaultMemoryStore?: LocalStoreData;
+  __gamevaultMemoryModeForced?: boolean;
+  __gamevaultSupabaseWarned?: boolean;
+  __gamevaultSupabaseCache?: { expires: number; data: LocalStoreData };
+};
+
+const SUPABASE_CACHE_TTL_MS = 5000;
+
+function isReadOnlyEnvironment(): boolean {
+  return Boolean(
+    globalForStore.__gamevaultMemoryModeForced ||
+      process.env.VERCEL ||
+      process.env.AWS_LAMBDA_FUNCTION_NAME ||
+      process.env.NETLIFY ||
+      process.env.CF_PAGES ||
+      process.env.READ_ONLY_FS === '1' ||
+      process.env.NODE_ENV === 'production'
+  );
+}
+
+export function getStorageBackend(): StorageBackend {
+  if (isSupabaseAdminConfigured()) return 'supabase';
+  if (isReadOnlyEnvironment()) return 'memory';
+  return 'local-disk';
+}
 
 function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -64,10 +96,12 @@ export function verifyPassword(password: string, storedHash: string): boolean {
   return crypto.timingSafeEqual(derived, storedBuf);
 }
 
-function buildSeedStore(): LocalStoreData {
+function getSeedUsers(): StoredUser[] {
+  if (globalForStore.__gamevaultSeedUsers) {
+    return globalForStore.__gamevaultSeedUsers.map((u) => ({ ...u }));
+  }
   const now = Date.now();
   const h = (hrs: number) => new Date(now - hrs * 3600_000).toISOString();
-
   const users: StoredUser[] = [
     {
       id: 'user-elena',
@@ -115,6 +149,15 @@ function buildSeedStore(): LocalStoreData {
       termsAcceptedAt: h(1400),
     },
   ];
+  globalForStore.__gamevaultSeedUsers = users;
+  return users.map((u) => ({ ...u }));
+}
+
+function buildSeedStore(): LocalStoreData {
+  const now = Date.now();
+  const h = (hrs: number) => new Date(now - hrs * 3600_000).toISOString();
+
+  const users = getSeedUsers();
 
   const reviews: ReviewEntry[] = [
     {
@@ -356,10 +399,17 @@ function buildSeedStore(): LocalStoreData {
 
 let writeQueue = Promise.resolve();
 
+function getDefaultMemoryStore(): LocalStoreData {
+  if (!globalForStore.__gamevaultMemoryStore) {
+    globalForStore.__gamevaultMemoryStore = buildSeedStore();
+  }
+  return globalForStore.__gamevaultMemoryStore;
+}
+
 function normalizeStore(raw: Partial<LocalStoreData>): LocalStoreData {
-  const seed = buildSeedStore();
+  const defaultUsers = raw.users ? null : getSeedUsers();
   return {
-    users: (raw.users || seed.users).map((u) => ({
+    users: (raw.users || defaultUsers || []).map((u) => ({
       ...u,
       role: u.role || (u.username === 'elena_v' ? 'admin' : 'user'),
       profileVisibility: u.profileVisibility || 'public',
@@ -374,27 +424,153 @@ function normalizeStore(raw: Partial<LocalStoreData>): LocalStoreData {
     collectionLikes: raw.collectionLikes || [],
     trendingSnapshots: raw.trendingSnapshots || [],
     syncJobs: raw.syncJobs || [],
-    gameViews: raw.gameViews || seed.gameViews,
+    gameViews: raw.gameViews || {},
     featuredOverrides: raw.featuredOverrides || {},
   };
 }
 
+function isReadOnlyFsError(err: unknown): boolean {
+  const code = (err as { code?: string } | null)?.code;
+  return code === 'EROFS' || code === 'EACCES' || code === 'EPERM';
+}
+
+function warnSupabaseFallback(err: unknown) {
+  if (globalForStore.__gamevaultSupabaseWarned) return;
+  globalForStore.__gamevaultSupabaseWarned = true;
+  console.warn(
+    '[GameVault store] Supabase app_state unavailable; falling back to in-memory seed store. Run supabase/migrations/003_serverless_state.sql to enable persistent cloud state.',
+    err instanceof Error ? err.message : err
+  );
+}
+
 export async function readStore(): Promise<LocalStoreData> {
+  const backend = getStorageBackend();
+
+  // 1. Persistent cloud storage via Supabase PostgreSQL (app_state)
+  if (backend === 'supabase') {
+    const cached = globalForStore.__gamevaultSupabaseCache;
+    if (cached && cached.expires > Date.now()) {
+      return cached.data;
+    }
+    const client = createSupabaseAdminClient();
+    if (client) {
+      try {
+        const { data, error } = await client
+          .from('app_state')
+          .select('value')
+          .eq('key', SUPABASE_STATE_KEY)
+          .maybeSingle();
+
+        if (error) {
+          warnSupabaseFallback(error);
+          return getDefaultMemoryStore();
+        }
+        if (data?.value) {
+          const normalized = normalizeStore(data.value as Partial<LocalStoreData>);
+          globalForStore.__gamevaultSupabaseCache = {
+            expires: Date.now() + SUPABASE_CACHE_TTL_MS,
+            data: normalized,
+          };
+          return normalized;
+        }
+        // First-time bootstrap in Supabase
+        const seed = buildSeedStore();
+        const { error: upsertErr } = await client
+          .from('app_state')
+          .upsert(
+            { key: SUPABASE_STATE_KEY, value: seed, updated_at: new Date().toISOString() },
+            { onConflict: 'key' }
+          );
+        if (upsertErr) {
+          warnSupabaseFallback(upsertErr);
+          return getDefaultMemoryStore();
+        }
+        globalForStore.__gamevaultSupabaseCache = {
+          expires: Date.now() + SUPABASE_CACHE_TTL_MS,
+          data: seed,
+        };
+        return seed;
+      } catch (err) {
+        warnSupabaseFallback(err);
+        return getDefaultMemoryStore();
+      }
+    }
+  }
+
+  // 2. Read-only / serverless environments (Vercel, Lambda, production without Supabase)
+  //    Never call fs.mkdir / fs.writeFile on /var/task!
+  if (backend === 'memory') {
+    return getDefaultMemoryStore();
+  }
+
+  // 3. Writable local development disk mode
   try {
     const raw = await fs.readFile(STORE_PATH, 'utf8');
     return normalizeStore(JSON.parse(raw) as Partial<LocalStoreData>);
-  } catch {
-    const seed = buildSeedStore();
-    await writeStore(seed);
-    return seed;
+  } catch (err) {
+    const code = (err as { code?: string } | null)?.code;
+    if (code === 'ENOENT') {
+      const seed = getDefaultMemoryStore();
+      await writeStore(seed);
+      return seed;
+    }
+    if (isReadOnlyFsError(err)) {
+      globalForStore.__gamevaultMemoryModeForced = true;
+    }
+    return getDefaultMemoryStore();
   }
 }
 
 export async function writeStore(data: LocalStoreData): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  const tmpPath = `${STORE_PATH}.tmp`;
-  await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), 'utf8');
-  await fs.rename(tmpPath, STORE_PATH);
+  const backend = getStorageBackend();
+
+  if (backend === 'supabase') {
+    const client = createSupabaseAdminClient();
+    if (client) {
+      try {
+        const { error } = await client
+          .from('app_state')
+          .upsert(
+            { key: SUPABASE_STATE_KEY, value: data, updated_at: new Date().toISOString() },
+            { onConflict: 'key' }
+          );
+        if (error) {
+          warnSupabaseFallback(error);
+          globalForStore.__gamevaultMemoryStore = data;
+          return;
+        }
+        globalForStore.__gamevaultSupabaseCache = {
+          expires: Date.now() + SUPABASE_CACHE_TTL_MS,
+          data,
+        };
+        return;
+      } catch (err) {
+        warnSupabaseFallback(err);
+        globalForStore.__gamevaultMemoryStore = data;
+        return;
+      }
+    }
+  }
+
+  if (backend === 'memory') {
+    globalForStore.__gamevaultMemoryStore = data;
+    return;
+  }
+
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    const tmpPath = `${STORE_PATH}.tmp`;
+    await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), 'utf8');
+    await fs.rename(tmpPath, STORE_PATH);
+    globalForStore.__gamevaultMemoryStore = data;
+  } catch (err) {
+    if (isReadOnlyFsError(err)) {
+      globalForStore.__gamevaultMemoryModeForced = true;
+      globalForStore.__gamevaultMemoryStore = data;
+      return;
+    }
+    throw err;
+  }
 }
 
 export async function mutateStore<T>(fn: (store: LocalStoreData) => T | Promise<T>): Promise<T> {
@@ -542,7 +718,6 @@ export async function updateLocalProfile(
         return { error: 'That username is already taken.' };
       }
       user.username = norm;
-      // keep review/collection usernames in sync
       for (const r of store.reviews) {
         if (r.userId === userId) r.username = norm;
       }
@@ -657,7 +832,11 @@ export async function upsertLibraryItem(input: {
 }
 
 export async function incrementGameView(gameSlug: string): Promise<void> {
-  await mutateStore((store) => {
-    store.gameViews[gameSlug] = (store.gameViews[gameSlug] || 0) + 1;
-  });
+  try {
+    await mutateStore((store) => {
+      store.gameViews[gameSlug] = (store.gameViews[gameSlug] || 0) + 1;
+    });
+  } catch {
+    // Non-fatal analytics write
+  }
 }
