@@ -28,10 +28,15 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: {
     default: 'GameVault — Every Game. One Universe.',
-    template: '%s · GameVault',
+    template: '%s | GameVault',
   },
   description:
-    'Discover the worlds you love. Explore 100+ verified video games, uncover legendary franchises, read community reviews, and build your ultimate personal gaming collection on GameVault.',
+    'Discover the worlds you love. Explore 100+ verified video games, uncover legendary franchises, read reviews and more.',
+  icons: {
+    icon: '/gamevault-logo.png',
+    shortcut: '/gamevault-logo.png',
+    apple: '/gamevault-logo.png',
+  },
 };
 
 export default async function RootLayout({
