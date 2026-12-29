@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="bg-astral" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#0C2D48"/>
+      <stop offset="65%" stop-color="#0B1526"/>
+      <stop offset="100%" stop-color="#090A0C"/>
+    </radialGradient>
+    <linearGradient id="nebula-visor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg-astral)"/>
+  <!-- Stars -->
+  <circle cx="56" cy="60" r="2" fill="#93C5FD" fill-opacity="0.7"/>
+  <circle cx="198" cy="54" r="2.5" fill="#C4B5FD" fill-opacity="0.8"/>
+  <circle cx="212" cy="140" r="2" fill="#67E8F9" fill-opacity="0.6"/>
+  <!-- Suit -->
+  <path d="M46 236C56 188 86 170 128 170C170 170 200 188 210 236" fill="#132036" stroke="#2D4A73" stroke-width="3"/>
+  <circle cx="128" cy="176" r="56" fill="#17253B" stroke="#3B5B8C" stroke-width="2.5"/>
+  <!-- Space Helmet -->
+  <circle cx="128" cy="116" r="58" fill="#1C2D47" stroke="#6488BA" stroke-width="3"/>
+  <!-- Panoramic Visor -->
+  <ellipse cx="128" cy="116" rx="44" ry="34" fill="url(#nebula-visor)"/>
+  <path d="M98 102C106 94 120 90 134 92" stroke="white" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+</svg>

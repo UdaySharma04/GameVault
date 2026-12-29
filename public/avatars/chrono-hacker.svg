@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="bg-hacker" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#0F2933"/>
+      <stop offset="65%" stop-color="#0B141A"/>
+      <stop offset="100%" stop-color="#090A0C"/>
+    </radialGradient>
+    <linearGradient id="cyber-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg-hacker)"/>
+  <!-- Circuit lines -->
+  <path d="M40 90H66L78 78M216 90H190L178 78" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+  <path d="M46 236C56 188 86 170 128 170C170 170 200 188 210 236" fill="#131C22" stroke="#263B47" stroke-width="3"/>
+  <!-- Collar -->
+  <path d="M76 176L94 148H162L180 176" fill="#17232A" stroke="url(#cyber-cyan)" stroke-width="2"/>
+  <!-- Head Silhouette -->
+  <path d="M84 102C84 72 104 54 128 54C152 54 172 72 172 102V146L148 168H108L84 146V102Z" fill="#151D24" stroke="#304856" stroke-width="2.5"/>
+  <!-- AR Visor -->
+  <path d="M82 106H174L168 128H88L82 106Z" fill="#091117" stroke="url(#cyber-cyan)" stroke-width="2.5"/>
+  <path d="M94 114H132M144 114H162M98 121H120" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+  <!-- Jawline accent -->
+  <path d="M108 154H148" stroke="#34D399" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

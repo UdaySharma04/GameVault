@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="bg-knight" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="60%" stop-color="#11151E"/>
+      <stop offset="100%" stop-color="#090A0C"/>
+    </radialGradient>
+    <linearGradient id="steel-knight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="aura-knight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg-knight)"/>
+  <circle cx="128" cy="128" r="106" stroke="url(#aura-knight)" stroke-opacity="0.22" stroke-width="2"/>
+  <path d="M44 236C54 188 86 170 128 170C170 170 202 188 212 236" fill="#171B24" stroke="#334155" stroke-width="3"/>
+  <!-- Pauldrons -->
+  <path d="M44 212L76 176L102 192L74 226Z" fill="#222938" stroke="url(#steel-knight)" stroke-width="2"/>
+  <path d="M212 212L180 176L154 192L182 226Z" fill="#222938" stroke="url(#steel-knight)" stroke-width="2"/>
+  <!-- Helm -->
+  <path d="M78 106C78 70 100 46 128 46C156 46 178 70 178 106V154L128 186L78 154V106Z" fill="#1E2430" stroke="url(#steel-knight)" stroke-width="3"/>
+  <path d="M128 46V186" stroke="#64748B" stroke-width="2.5"/>
+  <!-- Visor Slit -->
+  <path d="M90 112L122 118V128L94 124L90 112Z" fill="url(#aura-knight)"/>
+  <path d="M166 112L134 118V128L162 124L166 112Z" fill="url(#aura-knight)"/>
+  <!-- Breath vents -->
+  <path d="M98 144L118 152M98 156L118 164M158 144L138 152M158 156L138 164" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

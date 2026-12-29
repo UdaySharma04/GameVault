@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="bg-paladin" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#292418"/>
+      <stop offset="65%" stop-color="#141310"/>
+      <stop offset="100%" stop-color="#090A0C"/>
+    </radialGradient>
+    <linearGradient id="paladin-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#D4A853"/>
+      <stop offset="100%" stop-color="#926A27"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg-paladin)"/>
+  <path d="M46 236C54 188 86 170 128 170C170 170 202 188 210 236" fill="#1B1A17" stroke="url(#paladin-gold)" stroke-opacity="0.55" stroke-width="3"/>
+  <!-- Greathelm -->
+  <path d="M82 94C82 64 102 46 128 46C154 46 174 64 174 94V156L128 186L82 156V94Z" fill="#1E1D1B" stroke="url(#paladin-gold)" stroke-width="3"/>
+  <!-- Sacred Cross -->
+  <path d="M128 58V172M92 114H164" stroke="url(#paladin-gold)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Eye Slits -->
+  <rect x="96" y="108" width="22" height="8" rx="3" fill="#FEF08A"/>
+  <rect x="138" y="108" width="22" height="8" rx="3" fill="#FEF08A"/>
+</svg>

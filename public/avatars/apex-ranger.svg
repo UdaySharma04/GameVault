@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="bg-ranger" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#132A22"/>
+      <stop offset="65%" stop-color="#0D1614"/>
+      <stop offset="100%" stop-color="#090A0C"/>
+    </radialGradient>
+    <linearGradient id="emerald-ranger" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg-ranger)"/>
+  <circle cx="128" cy="128" r="106" stroke="url(#emerald-ranger)" stroke-opacity="0.22" stroke-width="2"/>
+  <path d="M48 236C58 188 88 170 128 170C168 170 198 188 208 236" fill="#13201B" stroke="#223A30" stroke-width="3"/>
+  <!-- Tactical Hood -->
+  <path d="M76 146L86 72L128 48L170 72L180 146L128 176L76 146Z" fill="#162620" stroke="#2A4A3E" stroke-width="3"/>
+  <!-- Mask & Goggles -->
+  <rect x="88" y="98" width="80" height="32" rx="12" fill="#0D1412" stroke="url(#emerald-ranger)" stroke-width="2.5"/>
+  <circle cx="108" cy="114" r="10" fill="#10B981" fill-opacity="0.28" stroke="#6EE7B7" stroke-width="2.5"/>
+  <circle cx="148" cy="114" r="10" fill="#10B981" fill-opacity="0.28" stroke="#6EE7B7" stroke-width="2.5"/>
+  <path d="M96 140H160L148 164L128 172L108 164L96 140Z" fill="#111A17" stroke="#274036" stroke-width="2"/>
+</svg>

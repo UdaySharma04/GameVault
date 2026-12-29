@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { Heart, ShieldAlert, MessageSquare, Layers, Globe } from 'lucide-react';
 import type { CollectionEntry, ReviewEntry } from '@/lib/types';
 import { GameImage } from '@/components/game-image';
+import { UserAvatar } from '@/components/user-avatar';
 import { StarRating } from '@/components/star-rating';
 import { useAuth, useToast } from '@/components/providers';
 import { formatRelativeTime } from '@/lib/utils';
@@ -114,10 +115,13 @@ export function CommunityClient({
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D4A853]/18 font-mono text-[10px] font-semibold text-[#D4A853]">
-                        {rev.displayName.slice(0, 1)}
-                      </span>
-                      <span className="text-xs font-medium text-[#E5E7EB]">{rev.displayName}</span>
+                      <UserAvatar src={rev.avatarUrl} name={rev.displayName} size="xs" />
+                      <Link
+                        href={`/profile/${rev.username}`}
+                        className="text-xs font-medium text-[#E5E7EB] hover:text-[#D4A853] transition-colors"
+                      >
+                        {rev.displayName}
+                      </Link>
                       {rev.isCritic && (
                         <span className="rounded bg-[#D4A853]/15 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#D4A853]">
                           Critic

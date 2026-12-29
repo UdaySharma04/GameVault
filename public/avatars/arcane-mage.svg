@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="bg-mage" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="65%" stop-color="#0F1020"/>
+      <stop offset="100%" stop-color="#090A0C"/>
+    </radialGradient>
+    <linearGradient id="arcane-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="50%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#D4A853"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg-mage)"/>
+  <!-- Arcane Halo -->
+  <circle cx="128" cy="116" r="76" stroke="url(#arcane-glow)" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.5"/>
+  <!-- Cloak -->
+  <path d="M46 236C56 184 88 164 128 164C168 164 200 184 210 236" fill="#17162B" stroke="#312E59" stroke-width="3"/>
+  <!-- Hood -->
+  <path d="M70 156L84 78L128 42L172 78L186 156L128 182L70 156Z" fill="#1C1A35" stroke="url(#arcane-glow)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M92 146L100 94L128 74L156 94L164 146L128 166L92 146Z" fill="#0B0A16"/>
+  <!-- Glowing Eyes -->
+  <ellipse cx="112" cy="120" rx="8" ry="4" fill="#67E8F9"/>
+  <ellipse cx="144" cy="120" rx="8" ry="4" fill="#67E8F9"/>
+  <!-- Rune -->
+  <path d="M128 190L138 206L128 222L118 206L128 190Z" fill="url(#arcane-glow)"/>
+</svg>

@@ -14,11 +14,31 @@ import {
   createSupabaseServerClient,
 } from '@/lib/db/supabase';
 
+const avatarUrlSchema = z
+  .string()
+  .max(700_000)
+  .refine(
+    (val) => {
+      if (val === '') return true;
+      if (/^\/avatars\/[a-z0-9-]+\.(svg|png|webp|jpg|jpeg)$/i.test(val)) return true;
+      if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(val)) return true;
+      try {
+        const parsed = new URL(val);
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch {
+        return false;
+      }
+    },
+    { message: 'Invalid avatar URL or preset selection.' }
+  )
+  .nullable()
+  .optional();
+
 const profilePatchSchema = z.object({
   displayName: z.string().min(2).max(40).optional(),
   username: z.string().min(3).max(24).optional(),
   bio: z.string().max(400).optional(),
-  avatarUrl: z.string().url().or(z.literal('')).nullable().optional(),
+  avatarUrl: avatarUrlSchema,
   favoriteGenre: z.string().max(40).nullable().optional(),
   profileVisibility: z.enum(['public', 'private']).optional(),
 });

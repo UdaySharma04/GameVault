@@ -33,6 +33,7 @@ import type {
 import type { EnrichedTrendingItem } from '@/lib/db/trending';
 import { BrandLogo } from '@/components/brand-logo';
 import { GameImage } from '@/components/game-image';
+import { UserAvatar } from '@/components/user-avatar';
 import { GameCard } from '@/components/game-card';
 import { GameCarousel } from '@/components/game-carousel';
 import { DevFavSection, type DevFavCardData } from '@/components/dev-fav-carousel';
@@ -533,9 +534,7 @@ export function LandingPage({
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D4A853]/18 font-mono text-[10px] font-semibold text-[#D4A853]">
-                          {review.displayName.slice(0, 1)}
-                        </span>
+                        <UserAvatar src={review.avatarUrl} name={review.displayName} size="xs" />
                         <Link
                           href={`/profile/${review.username}`}
                           className="text-xs font-medium text-[#E5E7EB] hover:text-[#D4A853]"

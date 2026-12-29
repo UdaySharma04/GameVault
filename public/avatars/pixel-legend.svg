@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="bg-pixel" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#292114"/>
+      <stop offset="65%" stop-color="#14110D"/>
+      <stop offset="100%" stop-color="#090A0C"/>
+    </radialGradient>
+    <linearGradient id="gold-pixel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D4A853"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg-pixel)"/>
+  <rect x="34" y="34" width="188" height="188" rx="28" stroke="#D4A853" stroke-opacity="0.2" stroke-width="2"/>
+  <!-- Retro Pixel Crown -->
+  <path d="M68 88H84V64H104V80H120V56H136V80H152V64H172V88H188V108H68V88Z" fill="url(#gold-pixel)"/>
+  <!-- Pixel Helmet / Head -->
+  <rect x="76" y="108" width="104" height="72" fill="#23262F"/>
+  <rect x="88" y="120" width="80" height="44" fill="#101217"/>
+  <!-- Pixel Eyes -->
+  <rect x="98" y="132" width="20" height="14" fill="#38BDF8"/>
+  <rect x="138" y="132" width="20" height="14" fill="#38BDF8"/>
+  <!-- Pixel Shoulders -->
+  <path d="M52 228V192H76V180H180V192H204V228H52Z" fill="#1B1E26" stroke="#363B48" stroke-width="2"/>
+  <rect x="116" y="196" width="24" height="20" fill="url(#gold-pixel)"/>
+</svg>

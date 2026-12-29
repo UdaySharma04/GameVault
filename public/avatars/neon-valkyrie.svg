@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="bg-valk" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#311B3F"/>
+      <stop offset="60%" stop-color="#151021"/>
+      <stop offset="100%" stop-color="#090A0C"/>
+    </radialGradient>
+    <linearGradient id="neon-valk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6"/>
+      <stop offset="50%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg-valk)"/>
+  <circle cx="128" cy="128" r="106" stroke="url(#neon-valk)" stroke-opacity="0.25" stroke-width="2"/>
+  <!-- Wings -->
+  <path d="M64 114L34 72L66 86L48 48L86 78" fill="#1F1830" stroke="url(#neon-valk)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M192 114L222 72L190 86L208 48L170 78" fill="#1F1830" stroke="url(#neon-valk)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M54 236C62 192 92 172 128 172C164 172 194 192 202 236" fill="#191625" stroke="#362E52" stroke-width="3"/>
+  <!-- Helmet -->
+  <path d="M84 112C84 78 104 56 128 56C152 56 172 78 172 112L162 162L128 182L94 162L84 112Z" fill="#14111E" stroke="url(#neon-valk)" stroke-width="3"/>
+  <!-- Crown Crest -->
+  <path d="M128 42L140 68L128 84L116 68L128 42Z" fill="url(#neon-valk)"/>
+  <!-- Visor -->
+  <path d="M92 114L128 124L164 114L154 134L128 142L102 134L92 114Z" fill="url(#neon-valk)"/>
+</svg>

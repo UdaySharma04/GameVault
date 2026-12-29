@@ -39,6 +39,7 @@ import {
   RELATIONSHIP_LABELS,
 } from '@/lib/types';
 import { GameImage } from '@/components/game-image';
+import { UserAvatar } from '@/components/user-avatar';
 import { GameCard } from '@/components/game-card';
 import { GameCarousel } from '@/components/game-carousel';
 import { StarRating } from '@/components/star-rating';
@@ -771,12 +772,13 @@ export function GameDetailClient({
                           <article key={rev.id} className="surface-card rounded-2xl p-5">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex items-center gap-2.5">
-                                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#D4A853]/18 font-mono text-xs font-semibold text-[#D4A853]">
-                                  {rev.displayName.slice(0, 1)}
-                                </span>
-                                <span className="text-sm font-medium text-[#F2F3F5]">
+                                <UserAvatar src={rev.avatarUrl} name={rev.displayName} size="sm" />
+                                <Link
+                                  href={`/profile/${rev.username}`}
+                                  className="text-sm font-medium text-[#F2F3F5] hover:text-[#D4A853] transition-colors"
+                                >
                                   {rev.displayName}
-                                </span>
+                                </Link>
                                 {rev.isCritic && (
                                   <span className="rounded bg-[#D4A853]/15 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#D4A853]">
                                     Critic

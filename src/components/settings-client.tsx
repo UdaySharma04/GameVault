@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Loader2, Save, KeyRound, Trash2, ShieldAlert, Lock, Globe } from 'lucide-react';
 import { useAuth, useToast } from '@/components/providers';
+import { AvatarPicker } from '@/components/avatar-picker';
 import { createSupabaseBrowserClient, isBrowserSupabaseConfigured } from '@/lib/db/supabase-browser';
 
 export function SettingsClient() {
@@ -150,6 +151,15 @@ export function SettingsClient() {
       </div>
 
       {/* Profile Form */}
+      <div className="surface-card space-y-5 rounded-2xl p-6">
+        <h2 className="font-display text-lg font-semibold text-[#F2F3F5]">Profile Picture</h2>
+        <AvatarPicker
+          currentAvatarUrl={avatarUrl || null}
+          displayName={displayName || user?.displayName || 'Player'}
+          onAvatarChange={(nextUrl) => setAvatarUrl(nextUrl || '')}
+        />
+      </div>
+
       <form onSubmit={saveProfile} className="surface-card space-y-5 rounded-2xl p-6">
         <h2 className="font-display text-lg font-semibold text-[#F2F3F5]">Profile Information</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -175,17 +185,6 @@ export function SettingsClient() {
             />
           </label>
         </div>
-
-        <label className="block">
-          <span className="mb-1.5 block text-xs text-[#A1A7B3]">Avatar Image URL (optional)</span>
-          <input
-            type="url"
-            value={avatarUrl}
-            onChange={(e) => setAvatarUrl(e.target.value)}
-            placeholder="https://..."
-            className="w-full rounded-xl border border-white/10 bg-[#090A0C] px-3.5 py-2.5 text-sm text-[#F2F3F5] focus:border-[#D4A853] focus:outline-none"
-          />
-        </label>
 
         <label className="block">
           <span className="mb-1.5 block text-xs text-[#A1A7B3]">Favorite Genre</span>

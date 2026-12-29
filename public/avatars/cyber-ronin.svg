@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="bg-ronin" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#2B1E16"/>
+      <stop offset="60%" stop-color="#141115"/>
+      <stop offset="100%" stop-color="#090A0C"/>
+    </radialGradient>
+    <linearGradient id="gold-ronin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5D07A"/>
+      <stop offset="50%" stop-color="#D4A853"/>
+      <stop offset="100%" stop-color="#8C6422"/>
+    </linearGradient>
+    <linearGradient id="visor-ronin" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF5E3A"/>
+      <stop offset="50%" stop-color="#FF9E44"/>
+      <stop offset="100%" stop-color="#FF5E3A"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg-ronin)"/>
+  <circle cx="128" cy="128" r="106" stroke="url(#gold-ronin)" stroke-opacity="0.22" stroke-width="2"/>
+  <path d="M46 236C54 188 86 168 128 168C170 168 202 188 210 236" fill="#181A20" stroke="#2D313B" stroke-width="3"/>
+  <path d="M88 174L128 216L168 174" stroke="url(#gold-ronin)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Kabuto Helmet -->
+  <path d="M62 126C62 84 90 54 128 54C166 54 194 84 194 126L208 152L178 160L172 138H84L78 160L48 152L62 126Z" fill="#1F222A" stroke="#393E4A" stroke-width="3"/>
+  <!-- Crest -->
+  <path d="M128 32L138 66L168 46L146 78L128 74L110 78L88 46L118 66L128 32Z" fill="url(#gold-ronin)"/>
+  <!-- Face Mask -->
+  <path d="M84 122H172L162 168L128 184L94 168L84 122Z" fill="#111318" stroke="#2E323D" stroke-width="2.5"/>
+  <!-- Glowing Visor -->
+  <path d="M90 128H166L158 142H98L90 128Z" fill="url(#visor-ronin)"/>
+  <path d="M104 156H152M112 166H144" stroke="url(#gold-ronin)" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7"/>
+</svg>

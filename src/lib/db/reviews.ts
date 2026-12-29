@@ -11,6 +11,7 @@ import type { ReviewEntry, ReviewReport, UserProfile } from '@/lib/types';
 type ProfileRow = {
   username?: string | null;
   display_name?: string | null;
+  avatar_url?: string | null;
   is_critic?: boolean | null;
 };
 
@@ -56,6 +57,7 @@ function mapSupabaseReview(
     username: profile?.username || 'player',
     displayName:
       profile?.display_name || profile?.username || 'Player',
+    avatarUrl: profile?.avatar_url || null,
     isCritic: Boolean(profile?.is_critic),
     gameSlug: game?.slug || '',
     gameTitle: game?.title || '',
@@ -76,7 +78,7 @@ function mapSupabaseReview(
 }
 
 const REVIEW_SELECT =
-  'id, user_id, game_id, title, body, rating, contains_spoilers, platform_played, likes_count, created_at, updated_at, profiles!reviews_user_id_fkey(username, display_name, is_critic) , games(slug, title, artwork(url, kind))';
+  'id, user_id, game_id, title, body, rating, contains_spoilers, platform_played, likes_count, created_at, updated_at, profiles!reviews_user_id_fkey(username, display_name, avatar_url, is_critic) , games(slug, title, artwork(url, kind))';
 
 async function resolveGameId(
   gameSlug: string,
@@ -202,6 +204,10 @@ export async function listPublicReviews(options: {
       .map((like) => like.reviewId)
   );
 
+  const userAvatarById = new Map(
+    store.users.map((u) => [u.id, u.avatarUrl || null])
+  );
+
   return store.reviews
     .filter((review) =>
       options.gameSlug ? review.gameSlug === options.gameSlug : true
@@ -212,6 +218,7 @@ export async function listPublicReviews(options: {
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .map((review) => ({
       ...review,
+      avatarUrl: userAvatarById.get(review.userId) ?? review.avatarUrl ?? null,
       likedByMe: likedIds.has(review.id),
     }));
 }

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="bg-assassin" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#27141F"/>
+      <stop offset="65%" stop-color="#120C14"/>
+      <stop offset="100%" stop-color="#090A0C"/>
+    </radialGradient>
+    <linearGradient id="crimson-blade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg-assassin)"/>
+  <path d="M46 236C54 188 86 170 128 170C170 170 202 188 210 236" fill="#17121A" stroke="#36222E" stroke-width="3"/>
+  <!-- Hood -->
+  <path d="M68 158L88 68L128 42L168 68L188 158L128 186L68 158Z" fill="#18121B" stroke="#472838" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Shadowed Face -->
+  <path d="M90 112L128 86L166 112L154 162L128 174L102 162L90 112Z" fill="#0B090D"/>
+  <!-- Mask -->
+  <path d="M92 134L128 144L164 134L154 164L128 174L102 164L92 134Z" fill="#1E1722" stroke="url(#crimson-blade)" stroke-width="2"/>
+  <!-- Glowing Eyes -->
+  <path d="M100 120L120 124L116 130L102 126L100 120Z" fill="#FB7185"/>
+  <path d="M156 120L136 124L140 130L154 126L156 120Z" fill="#FB7185"/>
+</svg>
