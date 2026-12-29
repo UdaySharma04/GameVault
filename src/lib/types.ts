@@ -6,7 +6,9 @@ export type RelationshipType =
   | 'dlc'
   | 'remake'
   | 'remaster'
+  | 'original'
   | 'spin_off'
+  | 'spiritual_successor'
   | 'bundle';
 export type LibraryStatus =
   | 'want_to_play'
@@ -318,6 +320,8 @@ export const RELATIONSHIP_LABELS: Record<RelationshipType, string> = {
   dlc: 'DLC',
   remake: 'Remake',
   remaster: 'Remaster',
+  original: 'Original',
   spin_off: 'Spin-off',
+  spiritual_successor: 'Spiritual Successor',
   bundle: 'Collection',
 };

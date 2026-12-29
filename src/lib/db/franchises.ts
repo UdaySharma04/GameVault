@@ -354,4 +354,24 @@ export const GAME_RELATIONSHIPS_BY_APP_ID: Array<{
   { sourceAppId: 200260, targetAppId: 208650, relationship: 'sequel' },
   { sourceAppId: 208650, targetAppId: 200260, relationship: 'prequel' },
   { sourceAppId: 1113000, targetAppId: 2161700, relationship: 'spin_off' },
+  // The Dark Pictures Anthology (chronological anthology entries)
+  { sourceAppId: 939850, targetAppId: 1194630, relationship: 'sequel' },
+  { sourceAppId: 1194630, targetAppId: 1281590, relationship: 'sequel' },
+  { sourceAppId: 1281590, targetAppId: 1567020, relationship: 'sequel' },
+  { sourceAppId: 1567020, targetAppId: 2255370, relationship: 'sequel' },
+  // Resident Evil (verified timeline)
+  { sourceAppId: 304240, targetAppId: 883710, relationship: 'sequel' },
+  { sourceAppId: 2050650, targetAppId: 21690, relationship: 'sequel' },
+  { sourceAppId: 21690, targetAppId: 418370, relationship: 'sequel' },
+  // Half-Life
+  { sourceAppId: 220, targetAppId: 546560, relationship: 'spin_off' },
+  // The Witcher
+  { sourceAppId: 20920, targetAppId: 292030, relationship: 'sequel' },
+  // Persona (series entries)
+  { sourceAppId: 2161700, targetAppId: 1113000, relationship: 'sequel' },
+  // Monster Hunter
+  { sourceAppId: 582010, targetAppId: 1446780, relationship: 'sequel' },
+  { sourceAppId: 1446780, targetAppId: 2246340, relationship: 'sequel' },
+  // Forza
+  { sourceAppId: 1551360, targetAppId: 2440510, relationship: 'spin_off' },
 ];

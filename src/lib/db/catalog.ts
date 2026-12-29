@@ -119,19 +119,42 @@ const SLUG_RELATIONSHIPS: Array<{
   targetSlug: string;
   relationship: GameRelationship['relationship'];
 }> = [
+  { sourceSlug: 'ghost-of-tsushima-directors-cut', targetSlug: 'ghost-of-yotei', relationship: 'spiritual_successor' },
   { sourceSlug: 'grand-theft-auto-v-legacy', targetSlug: 'grand-theft-auto-vi', relationship: 'sequel' },
-  { sourceSlug: 'grand-theft-auto-vi', targetSlug: 'grand-theft-auto-v-legacy', relationship: 'prequel' },
   { sourceSlug: 'the-legend-of-zelda-ocarina-of-time', targetSlug: 'the-legend-of-zelda-breath-of-the-wild', relationship: 'sequel' },
   { sourceSlug: 'the-legend-of-zelda-breath-of-the-wild', targetSlug: 'the-legend-of-zelda-tears-of-the-kingdom', relationship: 'sequel' },
-  { sourceSlug: 'the-legend-of-zelda-tears-of-the-kingdom', targetSlug: 'the-legend-of-zelda-breath-of-the-wild', relationship: 'prequel' },
   { sourceSlug: 'super-mario-64', targetSlug: 'super-mario-odyssey', relationship: 'sequel' },
-  { sourceSlug: 'super-mario-odyssey', targetSlug: 'super-mario-64', relationship: 'prequel' },
+  { sourceSlug: 'super-mario-odyssey', targetSlug: 'mario-kart-8-deluxe', relationship: 'spin_off' },
   { sourceSlug: 'god-of-war-iii', targetSlug: 'god-of-war', relationship: 'sequel' },
-  { sourceSlug: 'god-of-war', targetSlug: 'god-of-war-iii', relationship: 'prequel' },
   { sourceSlug: 'halo-combat-evolved', targetSlug: 'halo-3', relationship: 'sequel' },
-  { sourceSlug: 'halo-3', targetSlug: 'halo-combat-evolved', relationship: 'prequel' },
+  { sourceSlug: 'halo-3', targetSlug: 'halo-the-master-chief-collection', relationship: 'bundle' },
   { sourceSlug: 'uncharted-4-a-thiefs-end', targetSlug: 'uncharted-legacy-of-thieves-collection', relationship: 'remaster' },
 ];
+
+function inverseRelationship(
+  rel: GameRelationship['relationship']
+): GameRelationship['relationship'] {
+  switch (rel) {
+    case 'sequel':
+      return 'prequel';
+    case 'prequel':
+      return 'sequel';
+    case 'expansion':
+    case 'dlc':
+      return 'prequel';
+    case 'remake':
+    case 'remaster':
+      return 'original';
+    case 'original':
+      return 'remaster';
+    case 'spin_off':
+      return 'spin_off';
+    case 'spiritual_successor':
+      return 'spiritual_successor';
+    case 'bundle':
+      return 'bundle';
+  }
+}
 
 function buildBaseGames(): NormalizedGame[] {
   const combinedRaw = [
@@ -158,41 +181,57 @@ function buildBaseGames(): NormalizedGame[] {
     bySlug.set(e.slug, e);
   }
 
+  // Build complete bidirectional relationship map indexed by source slug
+  const relMap = new Map<string, Map<string, GameRelationship>>();
+  const addEdge = (
+    sourceSlug: string,
+    target: RawSteamEntry,
+    relationship: GameRelationship['relationship'],
+    preferExplicit = false
+  ) => {
+    if (sourceSlug === target.slug) return;
+    if (!relMap.has(sourceSlug)) relMap.set(sourceSlug, new Map());
+    const inner = relMap.get(sourceSlug)!;
+    if (!inner.has(target.slug) || preferExplicit) {
+      inner.set(target.slug, {
+        targetSlug: target.slug,
+        targetTitle: target.title,
+        targetCover: target.artwork.cover,
+        targetYear: target.releaseYear,
+        relationship,
+      });
+    }
+  };
+
+  // Pass 1: explicit forward edges (win precedence over derived inverses)
+  for (const r of GAME_RELATIONSHIPS_BY_APP_ID) {
+    const src = byAppId.get(r.sourceAppId);
+    const tgt = byAppId.get(r.targetAppId);
+    if (src && tgt) addEdge(src.slug, tgt, r.relationship, true);
+  }
+  for (const r of SLUG_RELATIONSHIPS) {
+    const src = bySlug.get(r.sourceSlug);
+    const tgt = bySlug.get(r.targetSlug);
+    if (src && tgt) addEdge(src.slug, tgt, r.relationship, true);
+  }
+
+  // Pass 2: automatic bidirectional inverse edges
+  for (const r of GAME_RELATIONSHIPS_BY_APP_ID) {
+    const src = byAppId.get(r.sourceAppId);
+    const tgt = byAppId.get(r.targetAppId);
+    if (src && tgt) addEdge(tgt.slug, src, inverseRelationship(r.relationship), false);
+  }
+  for (const r of SLUG_RELATIONSHIPS) {
+    const src = bySlug.get(r.sourceSlug);
+    const tgt = bySlug.get(r.targetSlug);
+    if (src && tgt) addEdge(tgt.slug, src, inverseRelationship(r.relationship), false);
+  }
+
   return entries.map((e) => {
     const baseline = computeBaselineRating(e);
     const franchiseMeta = e.franchiseSlug ? FRANCHISE_CATALOG[e.franchiseSlug] : null;
-    const appRels: GameRelationship[] = e.steamAppId
-      ? GAME_RELATIONSHIPS_BY_APP_ID.filter((r) => r.sourceAppId === e.steamAppId)
-          .map((r) => {
-            const target = byAppId.get(r.targetAppId);
-            if (!target) return null;
-            return {
-              targetSlug: target.slug,
-              targetTitle: target.title,
-              targetCover: target.artwork.cover,
-              targetYear: target.releaseYear,
-              relationship: r.relationship,
-            };
-          })
-          .filter((x): x is GameRelationship => x !== null)
-      : [];
-
-    const slugRels: GameRelationship[] = SLUG_RELATIONSHIPS.filter((r) => r.sourceSlug === e.slug)
-      .map((r) => {
-        const target = bySlug.get(r.targetSlug);
-        if (!target) return null;
-        return {
-          targetSlug: target.slug,
-          targetTitle: target.title,
-          targetCover: target.artwork.cover,
-          targetYear: target.releaseYear,
-          relationship: r.relationship,
-        };
-      })
-      .filter((x): x is GameRelationship => x !== null);
-
-    const relationships = [...appRels, ...slugRels].filter(
-      (rel, idx, arr) => arr.findIndex((r) => r.targetSlug === rel.targetSlug) === idx
+    const relationships = Array.from(relMap.get(e.slug)?.values() || []).sort(
+      (a, b) => (a.targetYear || 9999) - (b.targetYear || 9999)
     );
 
     // Popularity blends recommendations, critic acclaim, and recency

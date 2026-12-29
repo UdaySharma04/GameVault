@@ -1567,5 +1567,79 @@
     ],
     "dataSource": "merged",
     "lastSyncedAt": "2026-12-29T05:38:53.573Z"
+  },
+  {
+    "slug": "ghost-of-yotei",
+    "title": "Ghost of Yōtei",
+    "alternativeTitles": [
+      "Ghost of Yotei"
+    ],
+    "shortDescription": "Ghost of Yōtei is a 2025 action-adventure game developed by Sucker Punch Productions and published by Sony Interactive Entertainment. Set in 1603 in Ezo, Japan, the story follows Atsu, a mercenary seeking vengeance against the \"Yōtei Six.\"",
+    "description": "Ghost of Yōtei is a 2025 action-adventure game developed by Sucker Punch Productions and published by Sony Interactive Entertainment. Set roughly 300 years after Ghost of Tsushima in 1603 in Ezo (modern-day Hokkaido), Japan, it is a standalone spiritual successor following Atsu, a mercenary seeking vengeance against the \"Yōtei Six\" for slaughtering her family sixteen years prior.",
+    "releaseDate": "2025-10-02",
+    "releaseYear": 2025,
+    "releaseDateDisplay": "Oct 2, 2025",
+    "releaseStatus": "released",
+    "developers": [
+      "Sucker Punch Productions"
+    ],
+    "publishers": [
+      "Sony Interactive Entertainment"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Samurai",
+      "Open World",
+      "Historical"
+    ],
+    "platforms": [
+      "PlayStation 5"
+    ],
+    "gameModes": [
+      "Single-player"
+    ],
+    "isMultiplayer": false,
+    "perspective": "third_person",
+    "ageRating": "ESRB M",
+    "ageRatingDescription": "Blood and Gore, Intense Violence, Language",
+    "officialWebsite": "https://www.playstation.com/en-us/games/ghost-of-yotei/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": null,
+    "criticSource": null,
+    "criticUrl": null,
+    "recommendations": 165000,
+    "estimatedHoursMain": 28,
+    "estimatedHoursCompletionist": 65,
+    "franchiseSlug": "ghost-of-tsushima",
+    "isFeatured": true,
+    "isTrending": true,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/1/18/Ghost_of_Y%C5%8Dtei_cover_art.png",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/7/7a/Ghost_of_Yotei_gameplay_screenshot.jpg",
+      "header": "https://upload.wikimedia.org/wikipedia/en/7/7a/Ghost_of_Yotei_gameplay_screenshot.jpg",
+      "logo": null,
+      "hasPortraitCover": true
+    },
+    "screenshots": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/7/7a/Ghost_of_Yotei_gameplay_screenshot.jpg",
+        "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/7/7a/Ghost_of_Yotei_gameplay_screenshot.jpg",
+        "sortOrder": 0
+      }
+    ],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "PlayStation Store",
+        "url": "https://www.playstation.com/en-us/games/ghost-of-yotei/",
+        "priceDisplay": null
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-29T08:07:45.757Z"
   }
 ]
