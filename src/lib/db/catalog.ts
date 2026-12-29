@@ -357,30 +357,306 @@ export async function getUpcomingGames(limit = 12): Promise<NormalizedGame[]> {
   return [...upcoming, ...latest2026].slice(0, limit);
 }
 
+// Broad identity themes where a mismatch without any shared niche theme signals an unrelated game
+const DISTINCT_IDENTITY_THEMES = new Set([
+  'samurai',
+  'superhero',
+  'survival horror',
+  'horror',
+  'psychological horror',
+  'zombies',
+  'racing',
+  'cars',
+  'motorsport',
+  'driving',
+  'farming',
+  'cozy',
+  'card game',
+  'city builder',
+  'colony sim',
+  'automation',
+  'crime',
+  'western',
+  'cyberpunk',
+  'tactical',
+  'competitive',
+  'hero shooter',
+  'fishing',
+  'military',
+  'sports',
+  'space',
+  'underwater',
+  'espionage',
+]);
+
+// Generic descriptors that should NOT drive similarity on their own
+const BROAD_GENERIC_TAGS = new Set([
+  'action',
+  'adventure',
+  'single-player',
+  'open world',
+  'drama',
+  'classic',
+  'remake',
+  'remaster',
+  'cinematics',
+  'atmospheric',
+  'story rich',
+  'exploration',
+]);
+
+// Compact vocabulary of setting/gameplay terms extracted dynamically from descriptions
+const SETTING_GAMEPLAY_KEYWORDS = new Set([
+  'samurai', 'shinobi', 'ninja', 'feudal', 'japan', 'japanese', 'tsushima', 'sengoku', 'katana',
+  'superhero', 'hero', 'batman', 'gotham', 'spider', 'vigilante', 'mutant', 'comics',
+  'horror', 'zombie', 'zombies', 'undead', 'infected', 'outbreak', 'nightmare', 'haunted', 'ghost', 'monster', 'monsters', 'slasher', 'gothic', 'vampire', 'demon', 'demons', 'eldritch', 'cosmic',
+  'survival', 'apocalyptic', 'apocalypse', 'pandemic', 'plague', 'wasteland', 'scavenge', 'collapse',
+  'stealth', 'assassin', 'assassination', 'infiltration', 'espionage', 'spy', 'agent', 'mi6',
+  'souls', 'soulslike', 'boss', 'parry', 'stamina', 'bonfire',
+  'mythology', 'myth', 'norse', 'greek', 'gods', 'viking', 'folklore', 'dragon', 'medieval', 'kingdom', 'knight', 'knights', 'sword', 'magic', 'wizard', 'witch', 'arcane', 'sorcery', 'fantasy',
+  'sci-fi', 'cyberpunk', 'futuristic', 'android', 'robot', 'mecha', 'mech', 'alien', 'aliens', 'spaceship', 'galaxy', 'planet', 'colony', 'mars', 'orbital', 'space',
+  'shooter', 'gunplay', 'tactical', 'sniper', 'military', 'warfare', 'soldier', 'combat', 'squad', 'pvp', 'competitive',
+  'racing', 'drift', 'track', 'circuit', 'vehicle', 'cars', 'motorsport', 'rally', 'speed',
+  'roguelike', 'roguelite', 'deckbuilder', 'cards', 'procedural', 'metroidvania', 'platformer', 'puzzle',
+  'detective', 'noir', 'mystery', 'investigation', 'crime', 'heist', 'mafia', 'gangster', 'underworld', 'outlaw', 'western', 'cowboy', 'frontier',
+  'choices', 'branching', 'narrative', 'interactive', 'ending', 'endings',
+  'turn-based', 'tactics', 'strategy', 'empire', 'civilization', 'conquest', 'management', 'builder', 'crafting', 'farming', 'fishing', 'simulation', 'sandbox',
+  'hunting', 'hunt', 'co-op', 'cooperative', 'multiplayer',
+]);
+
+function extractKeywords(game: NormalizedGame): Set<string> {
+  const text = `${game.title} ${game.shortDescription} ${game.themes.join(' ')} ${game.genres.join(' ')}`.toLowerCase();
+  const tokens = text.split(/[^a-z0-9-]+/).filter(Boolean);
+  const found = new Set<string>();
+  for (const token of tokens) {
+    if (SETTING_GAMEPLAY_KEYWORDS.has(token)) {
+      found.add(token);
+    }
+  }
+  return found;
+}
+
 export async function getRelatedGames(game: NormalizedGame, limit = 10): Promise<NormalizedGame[]> {
   const games = await getAllGames();
-  const explicitSlugs = new Set(game.relationships.map((r) => r.targetSlug));
-  return games
-    .filter((g) => g.slug !== game.slug && !explicitSlugs.has(g.slug))
+  const N = Math.max(1, games.length);
+
+  // Build dynamic IDF tables across the entire catalog (zero hardcoded recommendations)
+  const genreDf = new Map<string, number>();
+  const themeDf = new Map<string, number>();
+  const kwDf = new Map<string, number>();
+  const gameKeywords = new Map<string, Set<string>>();
+
+  for (const g of games) {
+    for (const genre of new Set(g.genres.map((x) => x.toLowerCase()))) {
+      genreDf.set(genre, (genreDf.get(genre) || 0) + 1);
+    }
+    for (const theme of new Set(g.themes.map((x) => x.toLowerCase()))) {
+      themeDf.set(theme, (themeDf.get(theme) || 0) + 1);
+    }
+    const kws = extractKeywords(g);
+    gameKeywords.set(g.slug, kws);
+    for (const kw of kws) {
+      kwDf.set(kw, (kwDf.get(kw) || 0) + 1);
+    }
+  }
+
+  const idf = (df: number) => Math.log((N + 1) / (df + 1)) + 0.5;
+
+  const targetGenres = new Set(game.genres.map((x) => x.toLowerCase()));
+  const targetThemes = new Set(game.themes.map((x) => x.toLowerCase()));
+  const targetSpecificThemes = new Set(
+    Array.from(targetThemes).filter((t) => !BROAD_GENERIC_TAGS.has(t))
+  );
+  const targetIdentityThemes = new Set(
+    Array.from(targetThemes).filter((t) => DISTINCT_IDENTITY_THEMES.has(t))
+  );
+  const targetKeywords = gameKeywords.get(game.slug) || new Set<string>();
+  const targetRareModes = new Set(
+    game.gameModes
+      .map((m) => m.toLowerCase())
+      .filter((m) => m !== 'single-player')
+  );
+
+  // Related genre clusters (broad compatibility when exact genres differ slightly)
+  const hasHorrorSignal =
+    targetThemes.has('horror') ||
+    targetThemes.has('survival horror') ||
+    targetThemes.has('psychological horror') ||
+    targetThemes.has('zombies') ||
+    targetKeywords.has('horror');
+
+  const scored = games
+    .filter((candidate) => candidate.slug !== game.slug)
     .map((candidate) => {
+      const candGenres = new Set(candidate.genres.map((x) => x.toLowerCase()));
+      const candThemes = new Set(candidate.themes.map((x) => x.toLowerCase()));
+      const candIdentityThemes = new Set(
+        Array.from(candThemes).filter((t) => DISTINCT_IDENTITY_THEMES.has(t))
+      );
+      const candKeywords = gameKeywords.get(candidate.slug) || new Set<string>();
+
       let score = 0;
-      if (game.franchiseSlug && candidate.franchiseSlug === game.franchiseSlug) score += 20;
-      for (const genre of candidate.genres) {
-        if (game.genres.includes(genre)) score += 4;
+      let sharedGenreCount = 0;
+      let sharedThemeCount = 0;
+      let sharedSpecificThemeCount = 0;
+      let sharedIdentityThemeCount = 0;
+      let sharedKwCount = 0;
+
+      // 1. Same franchise (highest continuity priority)
+      const sameFranchise =
+        Boolean(game.franchiseSlug) && candidate.franchiseSlug === game.franchiseSlug;
+      if (sameFranchise) score += 22;
+
+      // 2. Priority 1: Shared genres (IDF-weighted + Jaccard overlap)
+      for (const g of candGenres) {
+        if (targetGenres.has(g)) {
+          sharedGenreCount++;
+          const weight = idf(genreDf.get(g) || N);
+          score += BROAD_GENERIC_TAGS.has(g) ? weight * 2.2 : weight * 4.5;
+        }
       }
-      for (const theme of candidate.themes) {
-        if (game.themes.includes(theme)) score += 5;
+      const genreUnion = new Set([...targetGenres, ...candGenres]).size;
+      const genreJaccard = genreUnion > 0 ? sharedGenreCount / genreUnion : 0;
+      score += genreJaccard * 10;
+
+      // 3. Priority 2: Shared themes & gameplay styles (IDF-weighted + Jaccard overlap)
+      for (const t of candThemes) {
+        if (targetThemes.has(t)) {
+          sharedThemeCount++;
+          const weight = idf(themeDf.get(t) || N);
+          if (BROAD_GENERIC_TAGS.has(t)) {
+            score += weight * 1.4;
+          } else {
+            sharedSpecificThemeCount++;
+            score += weight * 5.2;
+          }
+          if (DISTINCT_IDENTITY_THEMES.has(t)) {
+            sharedIdentityThemeCount++;
+          }
+        }
       }
-      for (const dev of candidate.developers) {
-        if (game.developers.includes(dev)) score += 8;
+      const themeUnion = new Set([...targetThemes, ...candThemes]).size;
+      const themeJaccard = themeUnion > 0 ? sharedThemeCount / themeUnion : 0;
+      score += themeJaccard * 12;
+
+      // 4. Priority 3: Shared setting & gameplay keywords (IDF-weighted)
+      let kwScore = 0;
+      for (const kw of candKeywords) {
+        if (targetKeywords.has(kw)) {
+          sharedKwCount++;
+          kwScore += idf(kwDf.get(kw) || N) * 1.65;
+        }
       }
-      if (candidate.perspective === game.perspective) score += 2;
-      return { candidate, score };
-    })
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score || b.candidate.popularityScore - a.candidate.popularityScore)
-    .slice(0, limit)
-    .map((x) => x.candidate);
+      score += Math.min(20, kwScore);
+
+      // Soft horror sub-genre cohesion (e.g. Survival Horror <-> Horror / Psychological Horror)
+      const candHasHorrorSignal =
+        candThemes.has('horror') ||
+        candThemes.has('survival horror') ||
+        candThemes.has('psychological horror') ||
+        candThemes.has('zombies') ||
+        candKeywords.has('horror');
+      if (hasHorrorSignal && candHasHorrorSignal && sharedSpecificThemeCount === 0) {
+        score += 5;
+      }
+
+      // 5. Identity-mismatch penalty: prevents e.g. Samurai <-> Superhero or Crime <-> Survival Horror
+      // when they share ZERO specific/identity themes or franchise
+      if (
+        !sameFranchise &&
+        targetIdentityThemes.size > 0 &&
+        candIdentityThemes.size > 0 &&
+        sharedIdentityThemeCount === 0 &&
+        !(hasHorrorSignal && candHasHorrorSignal)
+      ) {
+        score -= 18;
+      }
+
+      // 6. Priority 4: Player experience & perspective (only if there is already genre/theme relevance)
+      const hasBaseRelevance = sharedGenreCount > 0 || sharedThemeCount > 0 || sameFranchise;
+      if (hasBaseRelevance) {
+        if (candidate.perspective === game.perspective) {
+          score += 2.2;
+        }
+        if (candidate.isMultiplayer === game.isMultiplayer && targetRareModes.size > 0) {
+          let rareModeMatches = 0;
+          for (const m of candidate.gameModes) {
+            if (targetRareModes.has(m.toLowerCase())) rareModeMatches++;
+          }
+          score += Math.min(4.5, rareModeMatches * 1.8);
+        }
+        // Subtle release-era proximity tie-breaker instead of raw popularity
+        if (game.releaseYear && candidate.releaseYear) {
+          const yearGap = Math.abs(game.releaseYear - candidate.releaseYear);
+          score += Math.max(0, 1.5 - yearGap * 0.12);
+        }
+      }
+
+      // Strong match tier vs broadened fallback tier
+      const isStrongMatch =
+        sameFranchise ||
+        sharedSpecificThemeCount > 0 ||
+        (hasHorrorSignal && candHasHorrorSignal) ||
+        sharedKwCount >= 2 ||
+        (targetSpecificThemes.size === 0 && sharedGenreCount >= 2);
+
+      const isBroadMatch =
+        sharedGenreCount > 0 &&
+        !(
+          targetIdentityThemes.size > 0 &&
+          candIdentityThemes.size > 0 &&
+          sharedIdentityThemeCount === 0 &&
+          !(hasHorrorSignal && candHasHorrorSignal)
+        );
+
+      return {
+        candidate,
+        score,
+        isStrongMatch,
+        isBroadMatch,
+        sharedSpecificThemeCount,
+        sharedGenreCount,
+      };
+    });
+
+  // Deduplicate by slug and pick strong similarity matches first
+  const seen = new Set<string>();
+  const picked: NormalizedGame[] = [];
+
+  const strong = scored
+    .filter((x) => x.isStrongMatch && x.score > 2)
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        b.sharedSpecificThemeCount - a.sharedSpecificThemeCount ||
+        b.sharedGenreCount - a.sharedGenreCount
+    );
+
+  for (const item of strong) {
+    if (picked.length >= limit) break;
+    if (!seen.has(item.candidate.slug)) {
+      seen.add(item.candidate.slug);
+      picked.push(item.candidate);
+    }
+  }
+
+  // Gradual broadening fallback if fewer than `limit` strong matches exist
+  if (picked.length < limit) {
+    const broad = scored
+      .filter((x) => x.isBroadMatch && x.score > 0 && !seen.has(x.candidate.slug))
+      .sort(
+        (a, b) =>
+          b.score - a.score ||
+          b.sharedGenreCount - a.sharedGenreCount
+      );
+    for (const item of broad) {
+      if (picked.length >= limit) break;
+      seen.add(item.candidate.slug);
+      picked.push(item.candidate);
+    }
+  }
+
+  return picked;
 }
 
 export async function queryGames(query: DiscoverQuery): Promise<{
