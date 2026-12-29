@@ -225,9 +225,9 @@ export function LandingPage({
             transition={{ duration: 0.72, delay: 0.08, ease: EDITORIAL_EASE }}
             className="font-display text-5xl font-semibold leading-[1.02] tracking-[-0.04em] text-[#F5F6F8] sm:text-7xl lg:text-[84px]"
           >
-            Every Game.{' '}
+            Discover. Play.{' '}
             <span className="bg-gradient-to-r from-[#F5E0B0] via-[#D4A853] to-[#C28D38] bg-clip-text text-transparent">
-              One Universe.
+              Remember.
             </span>
           </motion.h1>
 

@@ -27,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'GameVault — Every Game. One Universe.',
+    default: 'GameVault — Discover. Play. Remember.',
     template: '%s | GameVault',
   },
   description:

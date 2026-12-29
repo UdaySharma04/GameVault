@@ -10,7 +10,7 @@ export function Footer({ mode }: { mode: 'local' | 'supabase' }) {
           <div className="md:col-span-1">
             <BrandLogo href="/" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#7E8594]">
-              Every game, one universe. A curated encyclopedia, discovery platform, and personal gaming library built for players everywhere.
+              Discover. Play. Remember. A curated encyclopedia, discovery platform, and personal gaming library built for players everywhere.
             </p>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/8 bg-white/[0.03] px-3 py-1 font-mono text-[10px] text-[#8C93A1]">
               <Database className="h-3 w-3 text-[#D4A853]" />

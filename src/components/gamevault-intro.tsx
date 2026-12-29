@@ -208,7 +208,7 @@ export function GameVaultIntro() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="mt-2 font-mono text-[11px] uppercase tracking-[0.26em] text-[#A1A7B3]"
               >
-                Every Game. One Universe.
+                Discover. Play. Remember.
               </motion.p>
 
               {/* Stage 3 — Indeterminate Cinematic Loading Sequence (no fake percentages) */}
