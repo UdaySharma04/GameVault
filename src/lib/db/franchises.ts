@@ -281,6 +281,14 @@ export const FRANCHISE_CATALOG: Record<string, FranchiseMeta> = {
     foundedYear: 2019,
     featuredAppId: 1281590,
   },
+  'a-plague-tale': {
+    slug: 'a-plague-tale',
+    name: 'A Plague Tale',
+    description:
+      'Asobo Studio’s acclaimed historical survival-stealth saga following siblings Amicia and Hugo de Rune through plague-ravaged medieval France.',
+    foundedYear: 2019,
+    featuredAppId: 1182900,
+  },
 };
 
 // Explicit directional relationship graph indexed by Steam App ID
@@ -374,4 +382,6 @@ export const GAME_RELATIONSHIPS_BY_APP_ID: Array<{
   { sourceAppId: 1446780, targetAppId: 2246340, relationship: 'sequel' },
   // Forza
   { sourceAppId: 1551360, targetAppId: 2440510, relationship: 'spin_off' },
+  // A Plague Tale
+  { sourceAppId: 752590, targetAppId: 1182900, relationship: 'sequel' },
 ];
