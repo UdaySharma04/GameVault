@@ -595,10 +595,11 @@ export async function getRelatedGames(game: NormalizedGame, limit = 10): Promise
       // Strong match tier vs broadened fallback tier
       const isStrongMatch =
         sameFranchise ||
-        sharedSpecificThemeCount > 0 ||
-        (hasHorrorSignal && candHasHorrorSignal) ||
-        sharedKwCount >= 2 ||
-        (targetSpecificThemes.size === 0 && sharedGenreCount >= 2);
+        (sharedGenreCount > 0 &&
+          (sharedSpecificThemeCount > 0 ||
+            (hasHorrorSignal && candHasHorrorSignal) ||
+            sharedKwCount >= 2 ||
+            (targetSpecificThemes.size === 0 && sharedGenreCount >= 2)));
 
       const isBroadMatch =
         sharedGenreCount > 0 &&
