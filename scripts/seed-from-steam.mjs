@@ -154,6 +154,12 @@ const STEAM_APPS = [
   { appId: 1446780, franchise: 'monster-hunter', perspective: 'third_person', featured: false, trending: false, themes: ['Hunting', 'Co-op', 'Action'], hoursMain: 25, hoursComp: 120 },
   { appId: 1533420, franchise: null, perspective: 'first_person', featured: false, trending: false, themes: ['Indie', 'Fast-Paced', 'Platformer'], hoursMain: 10, hoursComp: 24 },
   { appId: 335300, franchise: 'dark-souls', perspective: 'third_person', featured: false, trending: false, themes: ['Dark Fantasy', 'Classic', 'RPG'], hoursMain: 46, hoursComp: 115 },
+  // The Dark Pictures Anthology (Supermassive Games)
+  { appId: 939850, franchise: 'the-dark-pictures', perspective: 'third_person', featured: false, trending: false, themes: ['Horror', 'Choices Matter', 'Interactive Drama', 'Co-op'], hoursMain: 5, hoursComp: 18 },
+  { appId: 1194630, franchise: 'the-dark-pictures', perspective: 'third_person', featured: false, trending: false, themes: ['Horror', 'Choices Matter', 'Interactive Drama', 'Psychological'], hoursMain: 5, hoursComp: 18 },
+  { appId: 1281590, franchise: 'the-dark-pictures', perspective: 'third_person', featured: false, trending: false, themes: ['Horror', 'Choices Matter', 'Interactive Drama', 'Sci-Fi'], hoursMain: 6, hoursComp: 20 },
+  { appId: 1567020, franchise: 'the-dark-pictures', perspective: 'third_person', featured: false, trending: false, themes: ['Horror', 'Choices Matter', 'Interactive Drama', 'Mystery'], hoursMain: 7, hoursComp: 22 },
+  { appId: 2255370, franchise: 'the-dark-pictures', perspective: 'third_person', featured: false, trending: true, themes: ['Sci-Fi', 'Horror', 'Choices Matter', 'Space'], hoursMain: 8, hoursComp: 22 },
 ];
 
 function stripHtml(input = '') {

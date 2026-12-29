@@ -129,4 +129,11 @@ export const DEV_FAV_LIST: DevFavEntry[] = [
     slugCandidates: ['uncharted-4-a-thiefs-end', 'uncharted-legacy-of-thieves-collection'],
     shortNote: 'The gold standard for cinematic adventure storytelling.',
   },
+  {
+    order: 17,
+    label: '007 First Light',
+    slugCandidates: ['007-first-light'],
+    steamAppId: 3768760,
+    shortNote: 'A sleek, high-stakes origin story for a young James Bond at MI6.',
+  },
 ];

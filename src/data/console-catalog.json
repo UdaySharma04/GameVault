@@ -1489,5 +1489,83 @@
     ],
     "dataSource": "merged",
     "lastSyncedAt": "2026-12-21T15:21:18.447Z"
+  },
+  {
+    "slug": "valorant",
+    "title": "VALORANT",
+    "alternativeTitles": [
+      "Valorant"
+    ],
+    "shortDescription": "Valorant is a 2020 first-person tactical hero shooter video game developed and published by Riot Games. A free-to-play game, Valorant takes inspiration from the Counter-Strike series, borrowing several mechanics such as the buy menu, spray patterns, and inaccuracy while moving.",
+    "description": "Valorant is a 2020 first-person tactical hero shooter video game developed and published by Riot Games. A free-to-play game, Valorant takes inspiration from the Counter-Strike series, borrowing several mechanics such as the buy menu, spray patterns, and inaccuracy while moving. Development started in 2014 and was teased under the codename Project A in 2019; the game was released on June 2, 2020, for Windows. It was ported to the PlayStation 5 and Xbox Series X/S in June 2024, albeit without crossplay between PC and console clients. A mobile version, Valorant Mobile, launched in China on August 19, 2025, with a global release set at a later date.",
+    "releaseDate": "2020-06-02",
+    "releaseYear": 2020,
+    "releaseDateDisplay": "Jun 2, 2020",
+    "releaseStatus": "released",
+    "developers": [
+      "Riot Games"
+    ],
+    "publishers": [
+      "Riot Games"
+    ],
+    "genres": [
+      "Action",
+      "Shooter"
+    ],
+    "themes": [
+      "Tactical",
+      "Competitive",
+      "Hero Shooter",
+      "Online PvP"
+    ],
+    "platforms": [
+      "PC",
+      "PlayStation 5",
+      "Xbox Series X|S"
+    ],
+    "gameModes": [
+      "Multiplayer",
+      "Online PvP"
+    ],
+    "isMultiplayer": true,
+    "perspective": "first_person",
+    "ageRating": "ESRB T",
+    "ageRatingDescription": "Blood, Language, Violence",
+    "officialWebsite": "https://playvalorant.com/",
+    "steamAppId": null,
+    "rawgId": null,
+    "criticScore": 80,
+    "criticSource": "Metacritic",
+    "criticUrl": "https://www.metacritic.com/game/valorant/",
+    "recommendations": 320000,
+    "estimatedHoursMain": 20,
+    "estimatedHoursCompletionist": 400,
+    "franchiseSlug": null,
+    "isFeatured": false,
+    "isTrending": true,
+    "artwork": {
+      "cover": "https://upload.wikimedia.org/wikipedia/en/b/ba/Valorant_cover.jpg",
+      "hero": "https://upload.wikimedia.org/wikipedia/en/c/c7/Valorant_gameplay.jpg",
+      "header": "https://upload.wikimedia.org/wikipedia/en/c/c7/Valorant_gameplay.jpg",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Valorant_logo_-_pink_color_version.svg",
+      "hasPortraitCover": true
+    },
+    "screenshots": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/c/c7/Valorant_gameplay.jpg",
+        "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/en/c/c7/Valorant_gameplay.jpg",
+        "sortOrder": 0
+      }
+    ],
+    "videos": [],
+    "purchaseLinks": [
+      {
+        "storeName": "Riot Games",
+        "url": "https://playvalorant.com/",
+        "priceDisplay": "Free to Play"
+      }
+    ],
+    "dataSource": "merged",
+    "lastSyncedAt": "2026-12-29T05:38:53.573Z"
   }
 ]

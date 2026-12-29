@@ -18775,5 +18775,689 @@
     ],
     "dataSource": "steam",
     "lastSyncedAt": "2026-12-21T15:21:23.395Z"
+  },
+  {
+    "slug": "the-dark-pictures-anthology-man-of-medan",
+    "title": "The Dark Pictures Anthology: Man of Medan",
+    "alternativeTitles": [],
+    "shortDescription": "The Dark Pictures Anthology is a series of stand-alone, branching cinematic horror games that can also be played online with a friend. In Man of Medan, five friends set sail on a holiday diving trip that soon changes into something much more sinister.",
+    "description": "Experience the upgraded version of Man of Medan, available now.\nNew to this upgrade: difficulty settings & QTE warnings, improved UI & interactions, updated bearing’s art & event triggers, increased walk speeds and wider accessibility options including subtitle sizing. \nDiscover an extended playable chapter “Flooded”, introducing new deaths in this climatic ending to the game!\n\n*Free upgrade for owners of Man of Medan on PC.\n\nThe Dark Pictures Anthology is a series of stand-alone, branching cinematic horror games featuring a multiplayer mode.\n\nIn Man of Medan, five friends set sail on a holiday diving trip that soon changes into something much more sinister...\n\nEmbark on a horrific journey aboard a ghost ship.\n\nExperience your terrifying story with a friend online or go for safety in numbers with up to five players offline\n\nAll playable characters can live or die. The choices you make will decide their fate.\n\nWho will you save? \n\nDon't. Play.  Alone.\n\nThe Curator's Cut\nThe Curator's cut features new scenes playable from the other characters' perspective with brand new choices and decisions to make.\n\nThe Curator's cut is only available once you have completed the main story.",
+    "releaseDate": "2019-08-28",
+    "releaseYear": 2019,
+    "releaseDateDisplay": "Aug 29, 2019",
+    "releaseStatus": "released",
+    "developers": [
+      "Supermassive Games"
+    ],
+    "publishers": [
+      "BANDAI NAMCO Entertainment Europe"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "themes": [
+      "Horror",
+      "Choices Matter",
+      "Interactive Drama",
+      "Co-op"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Multiplayer",
+      "Online PvP"
+    ],
+    "isMultiplayer": true,
+    "perspective": "third_person",
+    "ageRating": "ESRB M",
+    "ageRatingDescription": "Blood\r\nDrug Reference\r\nIntense Violence\r\nStrong Language\r\nSuggestive Themes",
+    "officialWebsite": "https://www.thedarkpictures.com/",
+    "steamAppId": 939850,
+    "criticScore": 75,
+    "criticSource": "Metacritic",
+    "criticUrl": "https://www.metacritic.com/game/pc/the-dark-pictures-anthology-man-of-medan?ftag=MCD-06-10aaa1f",
+    "recommendations": 9401,
+    "estimatedHoursMain": 5,
+    "estimatedHoursCompletionist": 18,
+    "franchiseSlug": "the-dark-pictures",
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/library_600x900_2x.jpg",
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/library_hero.jpg",
+      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/header.jpg?t=1728913265",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/logo.png",
+      "hasPortraitCover": true
+    },
+    "screenshots": [
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_1af0e37de162c10f6c17160801f5941f08cfcc37.1920x1080.jpg?t=1728913265",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_1af0e37de162c10f6c17160801f5941f08cfcc37.600x338.jpg?t=1728913265",
+        "sortOrder": 0
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_47b3cc64b4b2637f6c988eeb64ed2e5efc80ea9b.1920x1080.jpg?t=1728913265",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_47b3cc64b4b2637f6c988eeb64ed2e5efc80ea9b.600x338.jpg?t=1728913265",
+        "sortOrder": 1
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_a839dd472bba49ff3f1f38699a35b7e9455e9ecb.1920x1080.jpg?t=1728913265",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_a839dd472bba49ff3f1f38699a35b7e9455e9ecb.600x338.jpg?t=1728913265",
+        "sortOrder": 2
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_d4c61629dd5f19edef4a3a17c370fdcbc9d70e7c.1920x1080.jpg?t=1728913265",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_d4c61629dd5f19edef4a3a17c370fdcbc9d70e7c.600x338.jpg?t=1728913265",
+        "sortOrder": 3
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_bfd7de1d7ea5676b743e1b4c09a318cdb6936d51.1920x1080.jpg?t=1728913265",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_bfd7de1d7ea5676b743e1b4c09a318cdb6936d51.600x338.jpg?t=1728913265",
+        "sortOrder": 4
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_5f175b9d054f45a0209b2c5030c0057ee12939f0.1920x1080.jpg?t=1728913265",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_5f175b9d054f45a0209b2c5030c0057ee12939f0.600x338.jpg?t=1728913265",
+        "sortOrder": 5
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_55b2b81fbe7a228e1aee6daf50ad6f2e97e740f8.1920x1080.jpg?t=1728913265",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_55b2b81fbe7a228e1aee6daf50ad6f2e97e740f8.600x338.jpg?t=1728913265",
+        "sortOrder": 6
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_08b1c72e5951fcdde9b688147553048aff2c0c09.1920x1080.jpg?t=1728913265",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_08b1c72e5951fcdde9b688147553048aff2c0c09.600x338.jpg?t=1728913265",
+        "sortOrder": 7
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_8bc89f7862c4d9f1d441ba0bcf66e321a63bc57d.1920x1080.jpg?t=1728913265",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_8bc89f7862c4d9f1d441ba0bcf66e321a63bc57d.600x338.jpg?t=1728913265",
+        "sortOrder": 8
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_f1bf77fb7147f3e344c0917f5b45e4529b5bad5c.1920x1080.jpg?t=1728913265",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/939850/ss_f1bf77fb7147f3e344c0917f5b45e4529b5bad5c.600x338.jpg?t=1728913265",
+        "sortOrder": 9
+      }
+    ],
+    "videos": [
+      {
+        "title": "ESRB The Dark Pictures Anthology: Man of Medan & Little Hope – New Updates Trailer",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256919439/movie.293x165.jpg?t=1670602483",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/939850/519384/868aa6acc73c780babeb18eaf17b0f3b14d37f96/1750599006/hls_264_master.m3u8?t=1670602483",
+        "sortOrder": 0
+      },
+      {
+        "title": "Man of Medan Trailer 3 EN [ESRB]",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256758196/movie.293x165.jpg?t=1564995116",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/939850/236661/4dcdeb5f235637f4f6f635a48da1baaf97976bb3/1750598975/hls_264_master.m3u8?t=1564995116",
+        "sortOrder": 1
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "storeName": "Steam",
+        "url": "https://store.steampowered.com/app/939850/",
+        "priceDisplay": "$7.99"
+      }
+    ],
+    "dataSource": "steam",
+    "lastSyncedAt": "2026-12-29T05:38:42.879Z"
+  },
+  {
+    "slug": "the-dark-pictures-anthology-little-hope",
+    "title": "The Dark Pictures Anthology: Little Hope",
+    "alternativeTitles": [],
+    "shortDescription": "Trapped and isolated in the abandoned town of Little Hope, 4 college students and their teacher must escape the nightmarish apparitions that relentlessly pursue them through an impenetrable fog.",
+    "description": "Experience the upgraded version of Little Hope, available now. \nNew to this upgrade: difficulty settings & QTE warnings, improved UI & interactions, updated bearing’s art & event triggers, increased walk speeds and wider accessibility options including subtitle sizing.\n\n*Free upgrade for owners of Little Hope on PC.\n\nThe Dark Pictures Anthology is a series of intense, standalone,  branching cinematic horror games featuring single and multiplayer modes.\n\n4 college students and their professor become stranded in the abandoned town of Little Hope. Trapped by an impenetrable fog they try desperately to escape whilst witnessing terrifying visions from the past.  They must figure out the motivation of these apparitions before the evil forces at work drags each of their souls to hell.\n\nWitness terrifying visions of the past, haunted by the events of the XVIIth century Andover Witch Trials\n\nEscape the hideous apparitions that relentlessly pursue them through the fog!\n\nPlay online with a friend or up to 5 friends offline.\n\nAbandon Hope...all who enter here!\n\nThe Curator's Cut\nThe Curator's cut features new scenes playable from the other characters' perspective with brand new choices and decisions to make.\n\nThe Curator's cut is only available once you have completed the main story.",
+    "releaseDate": "2020-10-28",
+    "releaseYear": 2020,
+    "releaseDateDisplay": "Oct 29, 2020",
+    "releaseStatus": "released",
+    "developers": [
+      "Supermassive Games"
+    ],
+    "publishers": [
+      "BANDAI NAMCO Entertainment Europe"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "themes": [
+      "Horror",
+      "Choices Matter",
+      "Interactive Drama",
+      "Psychological"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Multiplayer",
+      "Online PvP"
+    ],
+    "isMultiplayer": true,
+    "perspective": "third_person",
+    "ageRating": "ESRB M",
+    "ageRatingDescription": "Blood\r\nIntense Violence\r\nStrong Language",
+    "officialWebsite": "https://www.thedarkpictures.com/",
+    "steamAppId": 1194630,
+    "criticScore": null,
+    "criticSource": null,
+    "criticUrl": null,
+    "recommendations": 7364,
+    "estimatedHoursMain": 5,
+    "estimatedHoursCompletionist": 18,
+    "franchiseSlug": "the-dark-pictures",
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/library_600x900_2x.jpg",
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/library_hero.jpg",
+      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/header.jpg?t=1731918218",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/logo.png",
+      "hasPortraitCover": true
+    },
+    "screenshots": [
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_580e1caf12ff6fc9dd0ebcc7a67b113d0a9d0b57.1920x1080.jpg?t=1731918218",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_580e1caf12ff6fc9dd0ebcc7a67b113d0a9d0b57.600x338.jpg?t=1731918218",
+        "sortOrder": 0
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_54189a6f51e17cc83d8f631d6ef5dd7adf0e0725.1920x1080.jpg?t=1731918218",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_54189a6f51e17cc83d8f631d6ef5dd7adf0e0725.600x338.jpg?t=1731918218",
+        "sortOrder": 1
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_c0863c524933b50766285e15e644f4a54e843d8f.1920x1080.jpg?t=1731918218",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_c0863c524933b50766285e15e644f4a54e843d8f.600x338.jpg?t=1731918218",
+        "sortOrder": 2
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_f057f49b300f2423fdbf6ba3d42778bea29d6997.1920x1080.jpg?t=1731918218",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_f057f49b300f2423fdbf6ba3d42778bea29d6997.600x338.jpg?t=1731918218",
+        "sortOrder": 3
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_34a7e87cd03a4283353eafa1f34206bff92ed135.1920x1080.jpg?t=1731918218",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_34a7e87cd03a4283353eafa1f34206bff92ed135.600x338.jpg?t=1731918218",
+        "sortOrder": 4
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_ef384b5da8b9df01df3e1c02d9775444c16c80f0.1920x1080.jpg?t=1731918218",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_ef384b5da8b9df01df3e1c02d9775444c16c80f0.600x338.jpg?t=1731918218",
+        "sortOrder": 5
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_6b97f7774c1253fd9a082c8910dbaf38c528f9bf.1920x1080.jpg?t=1731918218",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_6b97f7774c1253fd9a082c8910dbaf38c528f9bf.600x338.jpg?t=1731918218",
+        "sortOrder": 6
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_264b7492cb064cc71b065ed4f2809dff89890075.1920x1080.jpg?t=1731918218",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_264b7492cb064cc71b065ed4f2809dff89890075.600x338.jpg?t=1731918218",
+        "sortOrder": 7
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_97e50ad099bc199ec536cac3ee139da63ef41a42.1920x1080.jpg?t=1731918218",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/ss_97e50ad099bc199ec536cac3ee139da63ef41a42.600x338.jpg?t=1731918218",
+        "sortOrder": 8
+      }
+    ],
+    "videos": [
+      {
+        "title": "ESRB The Dark Pictures Anthology: Man of Medan & Little Hope – New Updates Trailer",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256919448/movie.293x165.jpg?t=1670602592",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/1194630/519406/868aa6acc73c780babeb18eaf17b0f3b14d37f96/1750636922/hls_264_master.m3u8?t=1670602592",
+        "sortOrder": 0
+      },
+      {
+        "title": "LittleHope_StoryTrailer_Steam_ESRB",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256796309/movie.293x165.jpg?t=1598274286",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/1194630/304339/f41de4e78d3dfebb76d053916a7fda0e37ee5619/1750636875/hls_264_master.m3u8?t=1598274286",
+        "sortOrder": 1
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "storeName": "Steam",
+        "url": "https://store.steampowered.com/app/1194630/",
+        "priceDisplay": "$9.99"
+      }
+    ],
+    "dataSource": "steam",
+    "lastSyncedAt": "2026-12-29T05:38:41.864Z"
+  },
+  {
+    "slug": "the-dark-pictures-anthology-house-of-ashes",
+    "title": "The Dark Pictures Anthology: House of Ashes",
+    "alternativeTitles": [],
+    "shortDescription": "At the close of the Iraq War, Special Forces hunting for weapons of mass destruction unearth something far deadlier – a buried Sumerian temple containing a nest of unearthly creatures. To survive the night below, they must forge a brotherhood with their enemies from the world above.",
+    "description": "The Dark Pictures Anthology is a series of standalone, cinematic branching horror games where the decisions you make in the game determine the story and the outcome you receive.\n \nHouse of Ashes is the third game in the series.\n\nIn House of Ashes, at the close of the Iraq War, Special Forces hunting for weapons of mass destruction unearth something far deadlier – a buried Sumerian temple containing a nest of unearthly creatures. To survive the night below, they must forge a brotherhood with their enemies from the world above.\n\n- Navigate the underworld and escape a terrifying threat\nFight your way out of a buried sumerian temple against hordes of deadly monsters that have claimed you as prey.\n\n- The enemy of your enemy is your friend\nThis time, your crew is composed of 2 opposing factions that rarely see eye to eye. Can you put aside your character's rivalries to fight together as one ? \n\n- Don't play alone\nThe two critically acclaimed multiplayer modes are back. Share your story online with a friend or aim for safety in numbers through the offline 5-player pass-the-pad mode.\n\nThe Curator's Cut\nThe Curator's cut features new scenes playable from the other characters' perspective with brand new choices and decisions to make.\n\nThe Curator's cut is only available once you have completed the main story.",
+    "releaseDate": "2021-10-20",
+    "releaseYear": 2021,
+    "releaseDateDisplay": "Oct 21, 2021",
+    "releaseStatus": "released",
+    "developers": [
+      "Supermassive Games"
+    ],
+    "publishers": [
+      "BANDAI NAMCO Entertainment Europe"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "themes": [
+      "Horror",
+      "Choices Matter",
+      "Interactive Drama",
+      "Sci-Fi"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Co-op",
+      "Multiplayer"
+    ],
+    "isMultiplayer": true,
+    "perspective": "third_person",
+    "ageRating": "ESRB M",
+    "ageRatingDescription": "Blood and Gore\r\nMild Sexual Themes\r\nDrug Reference\r\nStrong Language\r\nIntense Violence",
+    "officialWebsite": "https://www.thedarkpictures.com/",
+    "steamAppId": 1281590,
+    "criticScore": null,
+    "criticSource": null,
+    "criticUrl": null,
+    "recommendations": 7561,
+    "estimatedHoursMain": 6,
+    "estimatedHoursCompletionist": 20,
+    "franchiseSlug": "the-dark-pictures",
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/library_600x900_2x.jpg",
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/library_hero.jpg",
+      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/header.jpg?t=1728912876",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/logo.png",
+      "hasPortraitCover": true
+    },
+    "screenshots": [
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_747813f37cfd42799d3a0ce7f352de0b4b204ab6.1920x1080.jpg?t=1728912876",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_747813f37cfd42799d3a0ce7f352de0b4b204ab6.600x338.jpg?t=1728912876",
+        "sortOrder": 0
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_aa6a8603ec8356d9145e263c366bf07f5661a217.1920x1080.jpg?t=1728912876",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_aa6a8603ec8356d9145e263c366bf07f5661a217.600x338.jpg?t=1728912876",
+        "sortOrder": 1
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_9a6c1e00bb61bffcef91124f777ce35403c6de6a.1920x1080.jpg?t=1728912876",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_9a6c1e00bb61bffcef91124f777ce35403c6de6a.600x338.jpg?t=1728912876",
+        "sortOrder": 2
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_db6ef3ad5088d8aff008c12833de4eb6125118bd.1920x1080.jpg?t=1728912876",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_db6ef3ad5088d8aff008c12833de4eb6125118bd.600x338.jpg?t=1728912876",
+        "sortOrder": 3
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_bef18fb66b6e11c0c5ca5f52f1741cda2e9c21b3.1920x1080.jpg?t=1728912876",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_bef18fb66b6e11c0c5ca5f52f1741cda2e9c21b3.600x338.jpg?t=1728912876",
+        "sortOrder": 4
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_10a765ea92269ef5da6aa8c435d512043c03e335.1920x1080.jpg?t=1728912876",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_10a765ea92269ef5da6aa8c435d512043c03e335.600x338.jpg?t=1728912876",
+        "sortOrder": 5
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_6c384f6b37151f7fe7d9fe5aa43ac55be103d104.1920x1080.jpg?t=1728912876",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_6c384f6b37151f7fe7d9fe5aa43ac55be103d104.600x338.jpg?t=1728912876",
+        "sortOrder": 6
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_040ec91d46863fb975154e57773a80669d7c1e93.1920x1080.jpg?t=1728912876",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_040ec91d46863fb975154e57773a80669d7c1e93.600x338.jpg?t=1728912876",
+        "sortOrder": 7
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_57334a2e3a5ba0be157e885e4c24b76b24dc8723.1920x1080.jpg?t=1728912876",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_57334a2e3a5ba0be157e885e4c24b76b24dc8723.600x338.jpg?t=1728912876",
+        "sortOrder": 8
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_714263c48d39f27097b3f0ae9f33769e3d268280.1920x1080.jpg?t=1728912876",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281590/ss_714263c48d39f27097b3f0ae9f33769e3d268280.600x338.jpg?t=1728912876",
+        "sortOrder": 9
+      }
+    ],
+    "videos": [
+      {
+        "title": "[ESRB] The Dark Pictures Anthology House of Ashes - Accolades Trailer",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256866364/movie.293x165.jpg?t=1640266639",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/1281590/426908/f9c5b7fcc717ae1c0923dd7e8cc1380b89043a2f/1750662242/hls_264_master.m3u8?t=1640266639",
+        "sortOrder": 0
+      },
+      {
+        "title": "[ESRB] House of Ashes - Launch Trailer",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256858670/movie.293x165.jpg?t=1637169441",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/1281590/414000/95ffdff44d5a41f96d0e1793f678fbbc839b0adb/1750662229/hls_264_master.m3u8?t=1637169441",
+        "sortOrder": 1
+      },
+      {
+        "title": "ESRB The Dark Pictures Anthology - House of Ashes Announce Trailer",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256839064/movie.293x165.jpg?t=1623786302",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/1281590/377460/fd5ea433e2b31627ec4dd25d9e088a6d3fab741c/1750662168/hls_264_master.m3u8?t=1623786302",
+        "sortOrder": 2
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "storeName": "Steam",
+        "url": "https://store.steampowered.com/app/1281590/",
+        "priceDisplay": "$9.89"
+      }
+    ],
+    "dataSource": "steam",
+    "lastSyncedAt": "2026-12-29T05:38:42.335Z"
+  },
+  {
+    "slug": "the-dark-pictures-anthology-the-devil-in-me",
+    "title": "The Dark Pictures Anthology: The Devil in Me",
+    "alternativeTitles": [],
+    "shortDescription": "A group of documentary film makers receive a mysterious call inviting them to a modern-day replica of serial killer H.H. Holmes ‘Murder Castle’. But on arrival they soon discover they’re being watched, and even manipulated, and suddenly there is much more at stake than just their ratings…",
+    "description": "A series of stand-alone branching cinematic horror games from the studio behind Until Dawn. Easy to pick-up and play in short sessions, alone or with friends. The Devil in Me is the fourth game in the series and the Season One finale.    \n                                             \nA group of documentary film makers receive a mysterious call inviting them to a modern-day replica of serial killer H.H. Holmes’ ‘Murder Castle’. It’s an opportunity that’s too good to pass up and could be just the thing they’re looking for to win some much-needed public interest. \n \nThe hotel is the perfect set for their new episode, but things aren’t quite as they seem. The crew discover they’re being watched and even manipulated, and suddenly there’s much more at stake than just their ratings!\n\nNothing is as it seems here, and the amenities are to die for! Explore every nook of the World’s Fair Hotel using the all-new season finale features including character inventory, tool-based puzzles, and expanded movement actions such as run, jump, and climb. \n\nEscape the torturous creations of an evil monster who is hellbent on becoming America’s deadliest serial killer & survive elaborate ‘killing rooms’ where your own death is by the killer’s design. \n\nEndure terrifying tests of loyalty – will you risk your own life for someone you care for? The two critically acclaimed multiplayer modes are back: share your story online with a friend or aim for safety in numbers through the offline 5-player pass-the-pad mode.\n\nCan you outsmart the killer and checkout all your cast? All playable characters can live or die in your version of the story.\n\nThe Curator's Cut\nThe Curator's cut features new scenes playable from the other characters' perspective with brand new choices and decisions to make.\n\nThe Curator's cut is only available once you have completed the main story.",
+    "releaseDate": "2022-11-16",
+    "releaseYear": 2022,
+    "releaseDateDisplay": "Nov 17, 2022",
+    "releaseStatus": "released",
+    "developers": [
+      "Supermassive Games"
+    ],
+    "publishers": [
+      "Bandai Namco Entertainment Europe"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "themes": [
+      "Horror",
+      "Choices Matter",
+      "Interactive Drama",
+      "Mystery"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Co-op",
+      "Multiplayer"
+    ],
+    "isMultiplayer": true,
+    "perspective": "third_person",
+    "ageRating": "ESRB M",
+    "ageRatingDescription": "Intense Violence\r\nBlood and Gore\r\nStrong Language",
+    "officialWebsite": "https://www.thedarkpictures.com/",
+    "steamAppId": 1567020,
+    "criticScore": null,
+    "criticSource": null,
+    "criticUrl": null,
+    "recommendations": 3883,
+    "estimatedHoursMain": 7,
+    "estimatedHoursCompletionist": 22,
+    "franchiseSlug": "the-dark-pictures",
+    "isFeatured": false,
+    "isTrending": false,
+    "artwork": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/library_600x900_2x.jpg",
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/library_hero.jpg",
+      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/header.jpg?t=1676560649",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/logo.png",
+      "hasPortraitCover": true
+    },
+    "screenshots": [
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_39702290621824a293e95ff3c9819a300e4309ad.1920x1080.jpg?t=1676560649",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_39702290621824a293e95ff3c9819a300e4309ad.600x338.jpg?t=1676560649",
+        "sortOrder": 0
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_837da122ab4a4a22e421fbf53444bb4c88c1334c.1920x1080.jpg?t=1676560649",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_837da122ab4a4a22e421fbf53444bb4c88c1334c.600x338.jpg?t=1676560649",
+        "sortOrder": 1
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_efef5c042e4ea366c5a355337631decd07cc0cee.1920x1080.jpg?t=1676560649",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_efef5c042e4ea366c5a355337631decd07cc0cee.600x338.jpg?t=1676560649",
+        "sortOrder": 2
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_3d5c1e21b75b39953f4a95cebb821f645045fe26.1920x1080.jpg?t=1676560649",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_3d5c1e21b75b39953f4a95cebb821f645045fe26.600x338.jpg?t=1676560649",
+        "sortOrder": 3
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_e223baa134dd6160071e0492acaf8799aa28a8bc.1920x1080.jpg?t=1676560649",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_e223baa134dd6160071e0492acaf8799aa28a8bc.600x338.jpg?t=1676560649",
+        "sortOrder": 4
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_be4daade155fba49c8d78367392579f8c05442df.1920x1080.jpg?t=1676560649",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_be4daade155fba49c8d78367392579f8c05442df.600x338.jpg?t=1676560649",
+        "sortOrder": 5
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_415a95a61c6303b6d1e44942ababa5a62260b294.1920x1080.jpg?t=1676560649",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_415a95a61c6303b6d1e44942ababa5a62260b294.600x338.jpg?t=1676560649",
+        "sortOrder": 6
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_3b7ce39c285b28d6ca369412d6558be645481c81.1920x1080.jpg?t=1676560649",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_3b7ce39c285b28d6ca369412d6558be645481c81.600x338.jpg?t=1676560649",
+        "sortOrder": 7
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_4640717e70ee0ef00766a7cbe056648e484ecb98.1920x1080.jpg?t=1676560649",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1567020/ss_4640717e70ee0ef00766a7cbe056648e484ecb98.600x338.jpg?t=1676560649",
+        "sortOrder": 8
+      }
+    ],
+    "videos": [
+      {
+        "title": "ESRB The Dark Pictures Anthology: The Devil in Me - Launch Trailer",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256923685/movie.293x165.jpg?t=1672752563",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/1567020/526633/e366e032539626d8ce06e621f4f1dc33ccc86d27/1750702055/hls_264_master.m3u8?t=1672752563",
+        "sortOrder": 0
+      },
+      {
+        "title": "ESRB The Dark Pictures Anthology: The Devil in Me - Serial Killer Trailer",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256917238/movie.293x165.jpg?t=1669029887",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/1567020/515555/f71124587f023db54350bbad4771ab4da7be2e28/1750702048/hls_264_master.m3u8?t=1669029887",
+        "sortOrder": 1
+      },
+      {
+        "title": "ESRB The Dark Pictures Anthology: The Devil in Me Announce Trailer",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/256895444/movie.293x165.jpg?t=1657322541",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/1567020/478174/2d8ad7dc8fe94eaf1724b65ba8c6295cae6a615d/1750701981/hls_264_master.m3u8?t=1657322541",
+        "sortOrder": 2
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "storeName": "Steam",
+        "url": "https://store.steampowered.com/app/1567020/",
+        "priceDisplay": "$14.79"
+      }
+    ],
+    "dataSource": "steam",
+    "lastSyncedAt": "2026-12-29T05:38:42.148Z"
+  },
+  {
+    "slug": "directive-8020",
+    "title": "Directive 8020",
+    "alternativeTitles": [],
+    "shortDescription": "Earth is dying and humanity is running out of time. 12 light years from home, Tau Ceti f offers a small sliver of hope. When the colony ship Cassiopeia crash lands on the planet, its crew soon realize they are far from being alone. In space, death takes many forms.",
+    "description": "From the creators of UNTIL DAWN and THE QUARRY, an all-new cinematic sci-fi horror adventure that blends intense survival gameplay with meaningful choices and a branching storyline.\n\nEarth is dying and humanity is running out of time. 12 light years from home, Tau Ceti f offers a small sliver of hope. When the colony ship Cassiopeia crash lands on the planet, its crew soon realize they are far from being alone.\n\nHunted by an alien organism capable of mimicking its prey, the crew of the Cassiopeia must outwit their pursuers to make it home alive. As they battle to survive, they are confronted with the hardest choice of all: to save themselves, they must risk the lives of everyone on Earth. \n\nFeaturing Hollywood actor, Lashana Lynch (Bob Marley: One Love, The Woman King) as the ground-breaking astronaut, ‘Young’, experience immersive cinematic storytelling and edge-of-your-seat horror on a deep space mission to save humanity.\n\nEvade a deadly alien threat that roams the dark corridors of the ship, intent on eradicating human life. Overcome your enemies using improvised weapons, lightning reflexes, and stealth.    \n\nEncounter an alien lifeform that perfectly imitates its prey. Years of training and trust are lost among the crew when their enemy hides in plain sight. Who is human and who is not? Your choices are now more important than ever!\n\nRewrite your destiny and change the course of your story with our new Turning Points story tree. Uncover multiple endings, unlock hidden paths, and save your crew from their fateful deaths. \n\nRecruit up to five players to join you on your mission in couch-co-op movie night mode. Choose which crew members to control and work together with your friends to survive alien infiltrators, deadly dilemmas, and catastrophic system failures.",
+    "releaseDate": "2026-05-11",
+    "releaseYear": 2026,
+    "releaseDateDisplay": "May 12, 2026",
+    "releaseStatus": "released",
+    "developers": [
+      "Supermassive Games"
+    ],
+    "publishers": [
+      "Avalanche Studios"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "themes": [
+      "Sci-Fi",
+      "Horror",
+      "Choices Matter",
+      "Space"
+    ],
+    "platforms": [
+      "PC"
+    ],
+    "gameModes": [
+      "Single-player",
+      "Co-op",
+      "Multiplayer"
+    ],
+    "isMultiplayer": true,
+    "perspective": "third_person",
+    "ageRating": "ESRB M",
+    "ageRatingDescription": "Blood and Gore\r\nStrong Language\r\nIntense Violence\r\n",
+    "officialWebsite": "https://www.thedarkpictures.com/games/directive-8020",
+    "steamAppId": 2255370,
+    "criticScore": 72,
+    "criticSource": "Metacritic",
+    "criticUrl": "https://www.metacritic.com/game/pc/directive-8020?ftag=MCD-06-10aaa1f",
+    "recommendations": 1507,
+    "estimatedHoursMain": 8,
+    "estimatedHoursCompletionist": 22,
+    "franchiseSlug": "the-dark-pictures",
+    "isFeatured": false,
+    "isTrending": true,
+    "artwork": {
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/library_600x900_2x.jpg",
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/library_hero.jpg",
+      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/89582fa63bae22a2577cc5fd4df97badc4da761a/header.jpg?t=1795441730",
+      "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/logo.png",
+      "hasPortraitCover": true
+    },
+    "screenshots": [
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/5cba58e6db2df0db2387b89c78ff9ca63c508078/ss_5cba58e6db2df0db2387b89c78ff9ca63c508078.1920x1080.jpg?t=1795441730",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/5cba58e6db2df0db2387b89c78ff9ca63c508078/ss_5cba58e6db2df0db2387b89c78ff9ca63c508078.600x338.jpg?t=1795441730",
+        "sortOrder": 0
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/b41a64a988469d222a248062c3c79bcfd576f031/ss_b41a64a988469d222a248062c3c79bcfd576f031.1920x1080.jpg?t=1795441730",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/b41a64a988469d222a248062c3c79bcfd576f031/ss_b41a64a988469d222a248062c3c79bcfd576f031.600x338.jpg?t=1795441730",
+        "sortOrder": 1
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/ss_6e94d0ad635eb7cedf9e5de51061d19d8a29cf64.1920x1080.jpg?t=1795441730",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/ss_6e94d0ad635eb7cedf9e5de51061d19d8a29cf64.600x338.jpg?t=1795441730",
+        "sortOrder": 2
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/2a2d7a56e9f31ae0cf656570dbe2d51e59cb8b9c/ss_2a2d7a56e9f31ae0cf656570dbe2d51e59cb8b9c.1920x1080.jpg?t=1795441730",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/2a2d7a56e9f31ae0cf656570dbe2d51e59cb8b9c/ss_2a2d7a56e9f31ae0cf656570dbe2d51e59cb8b9c.600x338.jpg?t=1795441730",
+        "sortOrder": 3
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/ss_aea06b7e3b1681d7297cdc52ff3b16f312fd42d0.1920x1080.jpg?t=1795441730",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/ss_aea06b7e3b1681d7297cdc52ff3b16f312fd42d0.600x338.jpg?t=1795441730",
+        "sortOrder": 4
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/ss_5ee973218df1121e9f6d683c672a0941b2c7a35b.1920x1080.jpg?t=1795441730",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/ss_5ee973218df1121e9f6d683c672a0941b2c7a35b.600x338.jpg?t=1795441730",
+        "sortOrder": 5
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/da38d8bc2a2cfe8c42076a947eaba48f9fa049ca/ss_da38d8bc2a2cfe8c42076a947eaba48f9fa049ca.1920x1080.jpg?t=1795441730",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/da38d8bc2a2cfe8c42076a947eaba48f9fa049ca/ss_da38d8bc2a2cfe8c42076a947eaba48f9fa049ca.600x338.jpg?t=1795441730",
+        "sortOrder": 6
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/ss_552258e4c696918643318412b2b1459a7cb3a13d.1920x1080.jpg?t=1795441730",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/ss_552258e4c696918643318412b2b1459a7cb3a13d.600x338.jpg?t=1795441730",
+        "sortOrder": 7
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/0abe7cb94c50fdf0d7577d4be99be1c67bce66cc/ss_0abe7cb94c50fdf0d7577d4be99be1c67bce66cc.1920x1080.jpg?t=1795441730",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/0abe7cb94c50fdf0d7577d4be99be1c67bce66cc/ss_0abe7cb94c50fdf0d7577d4be99be1c67bce66cc.600x338.jpg?t=1795441730",
+        "sortOrder": 8
+      },
+      {
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/ss_35e4404a016d1704ced88332313605265eb7f646.1920x1080.jpg?t=1795441730",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2255370/ss_35e4404a016d1704ced88332313605265eb7f646.600x338.jpg?t=1795441730",
+        "sortOrder": 9
+      }
+    ],
+    "videos": [
+      {
+        "title": "Launch Trailer ESRB",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257332900/c81d4d415a226c302eab26ae0b456d063ec79181/movie_600x337.jpg?t=1778594321",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/2255370/449405042/297511fc218e7415c67ca1781192d5380a7e4b66/1778160185/hls_264_master.m3u8?t=1778594321",
+        "sortOrder": 0
+      },
+      {
+        "title": "Don't Play Alone ESRB",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257301918/3296dfa3902becfcccccdae38fd21328e9a14a48/movie_600x337.jpg?t=1773347583",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/2255370/300177351/a4b675549cfffa17c08881aeb52ec57a63d29a5e/1773305151/hls_264_master.m3u8?t=1773347583",
+        "sortOrder": 1
+      },
+      {
+        "title": "Trust No One Unrated",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257182484/b5e8db319003f8696ed8843d1050902852f9dbd5/movie_600x337.jpg?t=1755091117",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/2255370/1325646886/4241b4d9cf37f02fa66081be3d60fcf49f29c434/1755071133/hls_264_master.m3u8?t=1755091117",
+        "sortOrder": 2
+      },
+      {
+        "title": "Story Trailer ESRB",
+        "thumbnailUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257096859/51397795f36f7c0e6b68afe69551403431a35eeb/movie_600x337.jpg?t=1780398261",
+        "videoUrl": null,
+        "hlsUrl": "https://video.akamai.steamstatic.com/store_trailers/2255370/826837/3e2a38ef4d21fa865c0738ec07ab361f44131bc7/1751096007/hls_264_master.m3u8?t=1780398261",
+        "sortOrder": 3
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "storeName": "Steam",
+        "url": "https://store.steampowered.com/app/2255370/",
+        "priceDisplay": "$29.99"
+      }
+    ],
+    "dataSource": "steam",
+    "lastSyncedAt": "2026-12-29T05:38:42.190Z"
   }
 ]

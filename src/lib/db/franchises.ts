@@ -273,6 +273,14 @@ export const FRANCHISE_CATALOG: Record<string, FranchiseMeta> = {
     foundedYear: 1981,
     featuredAppId: 0,
   },
+  'the-dark-pictures': {
+    slug: 'the-dark-pictures',
+    name: 'The Dark Pictures Anthology',
+    description:
+      'Supermassive Games’ cinematic branching-narrative horror anthology where every choice shapes who lives or dies.',
+    foundedYear: 2019,
+    featuredAppId: 1281590,
+  },
 };
 
 // Explicit directional relationship graph indexed by Steam App ID
