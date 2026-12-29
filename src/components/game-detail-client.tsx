@@ -43,6 +43,10 @@ import { UserAvatar } from '@/components/user-avatar';
 import { GameCard } from '@/components/game-card';
 import { GameCarousel } from '@/components/game-carousel';
 import { StarRating } from '@/components/star-rating';
+import {
+  buildPlayableVideos,
+  VideoPlayerModal,
+} from '@/components/video-player-modal';
 import { useAuth, useToast } from '@/components/providers';
 import { EDITORIAL_EASE } from '@/components/motion-primitives';
 import { formatRelativeTime, getCriticColor, safeExternalUrl } from '@/lib/utils';
@@ -71,6 +75,7 @@ export function GameDetailClient({
   const [activeTab, setActiveTab] = useState<'overview' | 'media' | 'lineage' | 'reviews'>('overview');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
+  const playableVideos = buildPlayableVideos(game.videos);
 
   const [libraryEntry, setLibraryEntry] = useState<LibraryEntry | null>(initialLibraryEntry);
   const [userRating, setUserRating] = useState<number | null>(initialUserRating);
@@ -442,7 +447,7 @@ export function GameDetailClient({
               { id: 'overview', label: 'Overview' },
               {
                 id: 'media',
-                label: `Media (${game.screenshots.length + game.videos.length})`,
+                label: `Media (${game.screenshots.length + playableVideos.length})`,
               },
               {
                 id: 'lineage',
@@ -581,45 +586,46 @@ export function GameDetailClient({
                   transition={{ duration: 0.28 }}
                   className="space-y-10"
                 >
-                  {game.videos.length > 0 && (
+                  {playableVideos.length > 0 && (
                     <div>
-                      <h2 className="mb-4 font-display text-xl font-semibold text-[#F2F3F5]">
-                        Trailers & Clips
-                      </h2>
-                      {activeVideoIndex !== null && game.videos[activeVideoIndex]?.videoUrl && (
-                        <div className="mb-5 overflow-hidden rounded-2xl border border-white/12 bg-black">
-                          <video
-                            key={game.videos[activeVideoIndex].videoUrl!}
-                            controls
-                            autoPlay
-                            poster={game.videos[activeVideoIndex].thumbnailUrl || undefined}
-                            className="aspect-[16/9] w-full"
-                          >
-                            <source src={game.videos[activeVideoIndex].videoUrl!} />
-                          </video>
-                        </div>
-                      )}
+                      <div className="mb-4 flex items-center justify-between gap-3">
+                        <h2 className="font-display text-xl font-semibold text-[#F2F3F5]">
+                          Trailers & Clips
+                        </h2>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6C7280]">
+                          {playableVideos.length}{' '}
+                          {playableVideos.length === 1 ? 'Video' : 'Videos'}
+                        </span>
+                      </div>
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        {game.videos.map((v, idx) => (
+                        {playableVideos.map(({ video: v, source }, idx) => (
                           <button
                             key={`${v.title}-${idx}`}
                             type="button"
                             onClick={() => setActiveVideoIndex(idx)}
-                            className="group relative aspect-[16/9] overflow-hidden rounded-xl border border-white/10 bg-[#12151A] text-left"
+                            aria-label={`Play ${v.title}`}
+                            className="group relative aspect-[16/9] overflow-hidden rounded-xl border border-white/10 bg-[#12151A] text-left transition-all duration-300 hover:border-[#D4A853]/50 hover:shadow-[0_12px_32px_rgba(0,0,0,0.5)] focus:outline-none focus:ring-2 focus:ring-[#D4A853]/60"
                           >
                             <GameImage
                               src={v.thumbnailUrl}
                               fallbackSrc={game.artwork.hero}
                               alt={v.title}
-                              imgClassName="opacity-80 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+                              imgClassName="opacity-85 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
                             />
-                            <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#D4A853] text-[#090A0C] shadow-lg transition-transform group-hover:scale-110">
+                            <div className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors group-hover:bg-black/20">
+                              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#D4A853] text-[#090A0C] shadow-lg shadow-black/50 transition-transform duration-300 group-hover:scale-110">
                                 <Play className="ml-0.5 h-5 w-5 fill-current" />
                               </span>
                             </div>
-                            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-3">
-                              <p className="truncate text-xs font-medium text-[#F2F3F5]">
+                            <span className="absolute right-2.5 top-2.5 rounded-md border border-white/15 bg-black/65 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#E5E7EB] backdrop-blur-sm">
+                              {source.kind === 'youtube'
+                                ? 'YouTube'
+                                : source.kind === 'hls'
+                                  ? 'HD Stream'
+                                  : 'Video'}
+                            </span>
+                            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/92 via-black/55 to-transparent p-3">
+                              <p className="truncate text-xs font-medium text-[#F2F3F5] group-hover:text-[#D4A853] transition-colors">
                                 {v.title}
                               </p>
                             </div>
@@ -1117,6 +1123,16 @@ export function GameDetailClient({
           </section>
         )}
       </div>
+
+      {/* Cinematic Trailer & Clip Video Player Modal (lazy — mounts only on click) */}
+      <VideoPlayerModal
+        gameTitle={game.title}
+        fallbackPoster={game.artwork.hero}
+        items={playableVideos}
+        activeIndex={activeVideoIndex}
+        onSelectIndex={(idx) => setActiveVideoIndex(idx)}
+        onClose={() => setActiveVideoIndex(null)}
+      />
 
       {/* Immersive Lightbox */}
       <AnimatePresence>

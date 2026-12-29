@@ -275,13 +275,16 @@ async function fetchApp(entry) {
       sortOrder: idx,
     }));
 
-    const videos = (d.movies || []).slice(0, 4).map((m, idx) => ({
-      title: m.name,
-      thumbnailUrl: m.thumbnail,
-      videoUrl: m.mp4?.max || m.webm?.max || null,
-      hlsUrl: m.hls_h264 || null,
-      sortOrder: idx,
-    }));
+    const videos = (d.movies || [])
+      .map((m, idx) => ({
+        title: m.name,
+        thumbnailUrl: m.thumbnail || null,
+        videoUrl: m.mp4?.max || m.mp4?.['480'] || m.webm?.max || m.webm?.['480'] || null,
+        hlsUrl: m.hls_h264 || null,
+        sortOrder: idx,
+      }))
+      .filter((v) => Boolean(v.videoUrl || v.hlsUrl))
+      .slice(0, 4);
 
     const ageRating = d.ratings?.esrb?.rating
       ? `ESRB ${d.ratings.esrb.rating.toUpperCase()}`

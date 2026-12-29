@@ -114,7 +114,14 @@ export async function fetchSteamAppNormalized(appId: number): Promise<Normalized
       categories?: Array<{ description: string }>;
       platforms?: { windows?: boolean; mac?: boolean; linux?: boolean };
       screenshots?: Array<{ path_full: string; path_thumbnail: string }>;
-      movies?: Array<{ name: string; thumbnail: string; mp4?: { max?: string }; webm?: { max?: string }; hls_h264?: string }>;
+      movies?: Array<{
+        name: string;
+        thumbnail: string;
+        mp4?: { max?: string; '480'?: string };
+        webm?: { max?: string; '480'?: string };
+        hls_h264?: string;
+        dash_h264?: string;
+      }>;
       metacritic?: { score: number; url: string };
       recommendations?: { total: number };
       ratings?: { esrb?: { rating?: string; descriptors?: string } };
@@ -219,13 +226,16 @@ export async function fetchSteamAppNormalized(appId: number): Promise<Normalized
         thumbnailUrl: s.path_thumbnail,
         sortOrder: idx,
       })),
-      videos: (d.movies || []).slice(0, 4).map((m, idx) => ({
-        title: m.name,
-        thumbnailUrl: m.thumbnail,
-        videoUrl: m.mp4?.max || m.webm?.max || null,
-        hlsUrl: m.hls_h264 || null,
-        sortOrder: idx,
-      })),
+      videos: (d.movies || [])
+        .map((m, idx) => ({
+          title: m.name,
+          thumbnailUrl: m.thumbnail || null,
+          videoUrl: m.mp4?.max || m.mp4?.['480'] || m.webm?.max || m.webm?.['480'] || null,
+          hlsUrl: m.hls_h264 || null,
+          sortOrder: idx,
+        }))
+        .filter((v) => Boolean(v.videoUrl || v.hlsUrl))
+        .slice(0, 4),
       purchaseLinks: [
         {
           storeName: 'Steam',
