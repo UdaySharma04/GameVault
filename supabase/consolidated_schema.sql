@@ -933,3 +933,6 @@ create policy "Users can delete their own verdict"
   on game_verdicts for delete
   to authenticated
   using (auth.uid() = user_id);
+
+-- Force PostgREST to reload its schema cache after migration
+notify pgrst, 'reload schema';
