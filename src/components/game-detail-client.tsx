@@ -32,6 +32,7 @@ import type {
   LibraryStatus,
   NormalizedGame,
   ReviewEntry,
+  VerdictSummary,
 } from '@/lib/types';
 import {
   LIBRARY_STATUS_META,
@@ -47,6 +48,8 @@ import {
   buildPlayableVideos,
   VideoPlayerModal,
 } from '@/components/video-player-modal';
+import { VibeChart } from '@/components/vibe-chart';
+import { GameVerdictMeter } from '@/components/game-verdict-meter';
 import { useAuth, useToast } from '@/components/providers';
 import { EDITORIAL_EASE } from '@/components/motion-primitives';
 import { formatRelativeTime, getCriticColor, safeExternalUrl } from '@/lib/utils';
@@ -57,6 +60,7 @@ interface GameDetailClientProps {
   initialReviews: ReviewEntry[];
   initialLibraryEntry: LibraryEntry | null;
   initialUserRating: number | null;
+  initialVerdictSummary: VerdictSummary;
   initialCollections: CollectionEntry[];
 }
 
@@ -66,6 +70,7 @@ export function GameDetailClient({
   initialReviews,
   initialLibraryEntry,
   initialUserRating,
+  initialVerdictSummary,
   initialCollections,
 }: GameDetailClientProps) {
   const router = useRouter();
@@ -505,6 +510,16 @@ export function GameDetailClient({
                           <p key={idx}>{para}</p>
                         ))}
                     </div>
+                  </div>
+
+                  {/* Vibe Chart & Game Verdict Meter */}
+                  <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                    <VibeChart game={game} similarGames={related} />
+                    <GameVerdictMeter
+                      gameSlug={game.slug}
+                      gameTitle={game.title}
+                      initialSummary={initialVerdictSummary}
+                    />
                   </div>
 
                   {/* Quick Media Strip */}

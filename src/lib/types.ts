@@ -165,6 +165,60 @@ export interface RatingEntry {
   updatedAt: string;
 }
 
+export type GameVerdict = 'skip' | 'timepass' | 'go_for_it' | 'masterpiece';
+
+export interface VerdictEntry {
+  id: string;
+  userId: string;
+  gameSlug: string;
+  verdict: GameVerdict;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface VerdictSummary {
+  totalVotes: number;
+  counts: Record<GameVerdict, number>;
+  percentages: Record<GameVerdict, number>;
+  dominantVerdict: GameVerdict | null;
+  dominantPercentage: number;
+  userVerdict: GameVerdict | null;
+}
+
+export const GAME_VERDICT_META: Record<
+  GameVerdict,
+  { label: string; description: string; color: string; bg: string; order: number }
+> = {
+  skip: {
+    label: 'Skip',
+    description: 'Not worth playing',
+    color: '#D46A6A',
+    bg: 'rgba(212, 106, 106, 0.14)',
+    order: 0,
+  },
+  timepass: {
+    label: 'Timepass',
+    description: 'Decent, nothing special',
+    color: '#9CA3AF',
+    bg: 'rgba(156, 163, 175, 0.14)',
+    order: 1,
+  },
+  go_for_it: {
+    label: 'Go For It',
+    description: 'Definitely worth trying',
+    color: '#5BA4CF',
+    bg: 'rgba(91, 164, 207, 0.14)',
+    order: 2,
+  },
+  masterpiece: {
+    label: 'Masterpiece',
+    description: 'Exceptional game',
+    color: '#D4A853',
+    bg: 'rgba(212, 168, 83, 0.16)',
+    order: 3,
+  },
+};
+
 export interface ReviewEntry {
   id: string;
   userId: string;

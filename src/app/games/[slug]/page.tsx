@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { getCurrentUser } from '@/lib/auth';
 import { getGameBySlug, getRelatedGames, getReviewsForGame } from '@/lib/db/catalog';
 import { getUserRatingForGame } from '@/lib/db/reviews';
+import { getVerdictSummary } from '@/lib/db/verdicts';
 import { incrementGameView, readStore } from '@/lib/db/store';
 import { fetchSteamAppNormalized } from '@/lib/providers/steam';
 import { GameDetailClient } from '@/components/game-detail-client';
@@ -46,11 +47,12 @@ export default async function GameDetailPage({
   incrementGameView(game.slug).catch(() => {});
 
   const user = await getCurrentUser();
-  const [related, reviews, store, initialUserRating] = await Promise.all([
+  const [related, reviews, store, initialUserRating, initialVerdictSummary] = await Promise.all([
     getRelatedGames(game, 10),
     getReviewsForGame(game.slug, user?.id),
     readStore(),
     user ? getUserRatingForGame(user.id, game.slug) : Promise.resolve(null),
+    getVerdictSummary(game.slug, user?.id),
   ]);
 
   const initialLibraryEntry = user
@@ -67,6 +69,7 @@ export default async function GameDetailPage({
       initialReviews={reviews}
       initialLibraryEntry={initialLibraryEntry}
       initialUserRating={initialUserRating}
+      initialVerdictSummary={initialVerdictSummary}
       initialCollections={initialCollections}
     />
   );

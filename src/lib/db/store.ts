@@ -12,6 +12,7 @@ import type {
   SyncJobRecord,
   TrendingSnapshot,
   UserProfile,
+  VerdictEntry,
 } from '@/lib/types';
 import { slugify } from '@/lib/utils';
 
@@ -31,6 +32,7 @@ export interface LocalStoreData {
   sessions: SessionRecord[];
   library: LibraryEntry[];
   ratings: RatingEntry[];
+  verdicts?: VerdictEntry[];
   reviews: ReviewEntry[];
   reviewLikes: Array<{ userId: string; reviewId: string }>;
   reviewReports: ReviewReport[];
@@ -418,6 +420,7 @@ function normalizeStore(raw: Partial<LocalStoreData>): LocalStoreData {
     library: raw.library || [],
     ratings: raw.ratings || [],
     reviews: raw.reviews || [],
+    verdicts: raw.verdicts || [],
     reviewLikes: raw.reviewLikes || [],
     reviewReports: raw.reviewReports || [],
     collections: raw.collections || [],
